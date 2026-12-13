@@ -64,7 +64,7 @@ All of it fits in Cloudflare's free tier. R2 asks for a payment method before yo
 
 The API only exists on Cloudflare. Pick one:
 
-- **Move asutoosh.me to Cloudflare Pages** (Pages project > Custom domains). Then `/api/log` works on your own domain and nothing else changes.
+- **Move the site to Cloudflare Pages** (and add a custom domain there if you get one). Then `/api/log` works on the same site and nothing else changes.
 - **Keep GitHub Pages for the site.** Then in `life.html`, set `<body data-api="https://<project>.pages.dev/api/log">` so the page on GitHub Pages reads from Cloudflare.
 
 ## Changing what you track

@@ -1,406 +1,383 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Asutosh Pattanayak - builder focused on shipping products, automations, and revenue-driven experiments.">
-  <meta name="color-scheme" content="dark light">
-  <title>Asutosh</title>
-  <meta property="og:title" content="Asutosh Pattanayak - Portfolio">
-  <meta property="og:description" content="I build products, automation systems, and experiments that get tested in the real world.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Asutosh Pattanayak — Builder and growth marketer in Delhi</title>
+  <meta name="description" content="I founded Recl, built Dupgs and run Centrol Matrix with two partners. See my work, the numbers behind it and how to reach me.">
+  <link rel="canonical" href="https://asutoosh.me/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://asutoosh.me">
+  <meta property="og:title" content="Asutosh Pattanayak — Builder and growth marketer in Delhi">
+  <meta property="og:description" content="I founded Recl, built Dupgs and run Centrol Matrix with two partners. See my work, the numbers behind it and how to reach me.">
+  <meta property="og:url" content="https://asutoosh.me/">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Asutosh Pattanayak — Builder and growth marketer in Delhi">
+  <meta name="twitter:description" content="I founded Recl, built Dupgs and run Centrol Matrix with two partners. See my work, the numbers behind it and how to reach me.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Asutosh Pattanayak",
+  "url": "https://asutoosh.me/",
+  "jobTitle": "Builder and growth marketer",
+  "worksFor": [
+    {
+      "@type": "Organization",
+      "name": "Recl",
+      "url": "https://www.recl.app"
+    },
+    {
+      "@type": "Organization",
+      "name": "Centrol Matrix",
+      "url": "https://centrolmatrix.com/"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Delhi",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://github.com/asutoosh",
+    "https://x.com/asutoosh",
+    "https://www.linkedin.com/in/asutosh-pattanayak/",
+    "https://www.youtube.com/@asutoosh",
+    "https://www.upwork.com/freelancers/~018c86a1e163d35ee2"
+  ]
+}
+  </script>
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a href="#main" class="sr-only">Skip to main content</a>
-
-  <nav class="bottom-dock" aria-label="Main navigation">
-    <a href="index.html" class="dock-item" aria-label="Home" title="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    </a>
-    <a href="builds.html" class="dock-item" aria-label="Builds" title="Builds">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M10 14h4"/></svg>
-    </a>
-    <a href="blog.html" class="dock-item" aria-label="Blog" title="Blog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    </a>
-    <a href="pnl.html" class="dock-item" aria-label="PnL" title="Trading PnL">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    </a>
-    <span class="dock-divider"></span>
-    <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-    </a>
-    <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="X" title="X">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </a>
-    <button id="themeToggle" class="dock-item" role="switch" aria-checked="false" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-  </nav>
-
-  <main id="main">
-    <section class="container hero" data-reveal>
-      <div class="hero-top">
-        <div>
-          <h1>hi, asutosh here</h1>
-          <p class="muted" style="margin-top: 0.3rem;">Freelancer · Trader · Polymath</p>
-        </div>
-        <img src="https://api.dicebear.com/9.x/glass/svg?seed=asutosh" alt="Asutosh" class="hero-avatar">
-      </div>
-
-      <div class="hero-bio">
-        <h2 class="bio-heading">about</h2>
-        <p>i am learning from the internet.</p>
-        <p>experimenting whatever i feel cool</p>
-        <p>shipping fast in between</p>
-        <p>and</p>
-        <p>trying to make a few dollars</p>
-        <p class="muted">
-          If you want to know more about me, here are
-          <a class="inline-highlight-link" href="blog/things-i-believe.html">somethings I believe in</a>.
-        </p>
-      </div>
-
-      <div class="social-links">
-        <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="social-link" aria-label="X">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
         </a>
-        <a href="https://www.linkedin.com/in/asutosh-pattanayak/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="https://www.upwork.com/freelancers/~018c86a1e163d35ee2" target="_blank" rel="noopener" class="social-link" aria-label="Upwork">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 7v6a7 7 0 0 0 14 0V7" />
-            <circle cx="17" cy="7" r="1.7" fill="currentColor" stroke="none" />
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
           </svg>
-        </a>
-        <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@asutoosh" target="_blank" rel="noopener" class="social-link" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <span class="social-link social-link-disabled" aria-label="Instagram" data-tooltip="I don't use Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-        </span>
-        <a href="mailto:asutoshpattanayak806@gmail.com" class="social-link" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
+        </button>
       </div>
-      <div class="hero-actions">
-        <a href="resume.html" class="btn btn-primary">Resume</a>
-        <a href="certificate.html" class="btn btn-soft">Certificate</a>
-      </div>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="proof">
-        <div class="proof-item"><strong>50+</strong><span class="muted">Sales generated for client project (<a class="inline-highlight-link" href="https://live.freyatrades.page/" target="_blank" rel="noopener">Freya</a>)</span></div>
-        <div class="proof-item"><strong>$5K+</strong><span class="muted">Revenue from trading-client <a class="inline-highlight-link" href="https://freyatrades.page/" target="_blank" rel="noopener">website funnel</a></span></div>
-        <div class="proof-item"><strong>40+</strong><span class="muted">Traders in daily <a class="inline-highlight-link" href="https://dashboard.asutoosh.me/" target="_blank" rel="noopener">dashboard</a> community</span></div>
-        <div class="proof-item"><strong>90+</strong><span class="muted">Delhi University colleges mapped for <a class="inline-highlight-link" href="https://dupgs.com/" target="_blank" rel="noopener">Dupgs</a></span></div>
-      </div>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="section-head">
-        <h2>Skills</h2>
-        <p class="muted">Main tools and strengths I use the most.</p>
-      </div>
-      <div class="skills-cloud" aria-label="Core skills">
-        <span class="skill-chip">Python</span>
-        <span class="skill-chip">React</span>
-        <span class="skill-chip">PostgreSQL</span>
-        <span class="skill-chip">LLMs</span>
-        <span class="skill-chip">n8n</span>
-        <span class="skill-chip">Automation</span>
-        <span class="skill-chip">SEO</span>
-        <span class="skill-chip">Azure</span>
-        <span class="skill-chip">Marketing</span>
-        <span class="skill-chip">Communication</span>
-        <span class="skill-chip">Design</span>
-        <span class="skill-chip">On chain tracker</span>
-        <span class="skill-chip">Quick learner—give me any task, and I’ll get it done.</span>
-      </div>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="section-head">
-        <h2>Projects &amp; Stuff I Built</h2>
-        <p class="muted">Real projects, no fake dashboards here</p>
-      </div>
-      <div class="grid grid-3">
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/dupgs.png" alt="Dupgs platform" loading="lazy">
-          </div>
-          <span class="tag-status building">Building</span>
-          <h3>Dupgs.com</h3>
-          <p>Platform connecting PG owners in Delhi with students arriving for college. Mapped 90+ DU colleges with nearby PGs.</p>
-          <div class="tag-list">
-            <span class="tag">Marketplace</span>
-            <span class="tag">Students</span>
-            <span class="tag">PG Owners</span>
-          </div>
-          <a href="https://dupgs.com/" target="_blank" rel="noopener" class="btn btn-ghost">Visit →</a>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/dashboard.png" alt="Dashboard screenshot" loading="lazy">
-          </div>
-          <span class="tag-status live">Live</span>
-          <h3>Dashboard.asutoosh.me</h3>
-          <p>Automated Telegram call tracking system. Organized all calls in Google Sheets and linked them to a custom dashboard for easy monitoring.</p>
-          <div class="tag-list">
-            <span class="tag">Google Sheets</span>
-            <span class="tag">Automation</span>
-            <span class="tag">Dashboard</span>
-          </div>
-          <a href="https://dashboard.asutoosh.me/" target="_blank" rel="noopener" class="btn btn-ghost">Visit →</a>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/aicalling agent.png" alt="Lead conversion AI calling agent" loading="lazy">
-          </div>
-          <span class="tag-status building">Side Project</span>
-          <h3>Lead Conversion AI Calling Agent</h3>
-          <p>Built on top of LiveKit for lead calling and qualification, WhatsApp follow-up to leads, call outcome dashboard, and Telegram updates for every call event.</p>
-          <div class="tag-list">
-            <span class="tag">LiveKit</span>
-            <span class="tag">Lead Gen</span>
-            <span class="tag">WhatsApp</span>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/freyalive.png" alt="Freyatrades live demo" loading="lazy">
-          </div>
-          <span class="tag-status live">Live</span>
-          <h3>Freyatrades.live</h3>
-          <p>Premium forex signals platform with IP and browser fingerprint locking. Shows signals for 3 minutes, then prompts to join premium on Telegram or Whop.</p>
-          <div class="tag-list">
-            <span class="tag">IP Locking</span>
-            <span class="tag">Fingerprinting</span>
-            <span class="tag">Forex</span>
-          </div>
-          <a href="https://live.freyatrades.page/" target="_blank" rel="noopener" class="btn btn-ghost">Visit →</a>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail">
-            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80" alt="Upcmts concept" loading="lazy">
-          </div>
-          <span class="tag-status expired">Domain Expired</span>
-          <h3>Upcmts.com</h3>
-          <p>Comment bot prompt website built with WordPress. Helps generate engaging comments for social media automation.</p>
-          <div class="tag-list">
-            <span class="tag">WordPress</span>
-            <span class="tag">Automation</span>
-            <span class="tag">AI Prompts</span>
-          </div>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/freyatrades.png" alt="Freyatrades.page" loading="lazy">
-          </div>
-          <span class="tag-status live">Live</span>
-          <h3>Freyatrades.page</h3>
-          <p>Personal branding site for forex trading signals. Clean landing page to showcase the service and build trust.</p>
-          <div class="tag-list">
-            <span class="tag">Landing Page</span>
-            <span class="tag">Branding</span>
-          </div>
-          <a href="https://freyatrades.page/" target="_blank" rel="noopener" class="btn btn-ghost">Visit →</a>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/pg.png" alt="PG website" loading="lazy">
-          </div>
-          <span class="tag-status live">Live</span>
-          <h3>PG Websites</h3>
-          <p>Enhanced websites for paying guest accommodations:<br>• kangaroohousing.me</p>
-          <div class="tag-list">
-            <span class="tag">Web Design</span>
-            <span class="tag">Business</span>
-          </div>
-          <a href="https://kangaroohousing.in/" target="_blank" rel="noopener" class="btn btn-ghost">Visit →</a>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/typing.png" alt="Typing Smart keyboard app" loading="lazy">
-          </div>
-          <span class="tag-status testing">Internal Testing</span>
-          <h3>Typing Smart</h3>
-          <p>AI-powered keyboard app for Android 14+. Smart suggestions, rewriting, and translation for faster typing.</p>
-          <div class="tag-list">
-            <span class="tag">Android</span>
-            <span class="tag">AI</span>
-            <span class="tag">Keyboard</span>
-          </div>
-          <a href="https://play.google.com/apps/testing/com.smartai.keyboard.v2" target="_blank" rel="noopener" class="btn btn-ghost">Play Store →</a>
-        </article>
-
-        <article class="card project-card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/crm.png" alt="PG Manager CRM app" loading="lazy">
-          </div>
-          <span class="tag-status beta">Beta Testing</span>
-          <h3>PG Manager</h3>
-          <p>CRM app for PG owners to manage tenants, payments, and occupancy tracking in one place.</p>
-          <div class="tag-list">
-            <span class="tag">CRM</span>
-            <span class="tag">PG Owners</span>
-            <span class="tag">Management</span>
-          </div>
-          <a href="https://play.google.com/apps/testing/com.pgmanager.crm" target="_blank" rel="noopener" class="btn btn-ghost">Play Store →</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="section-head now-building-head">
-        <h2>Now Building</h2>
-        <p class="muted">Shipping-first mindset. Multiple parallel bets.</p>
-      </div>
-      <div class="now-building-grid">
-        <div class="now-item">
-          <div class="now-item-top">
-            <div class="now-icon">⚡</div>
-            <div>
-              <div class="now-label">Auto blog poster</div>
-              <div class="now-desc">WordPress + SEO automation</div>
-            </div>
-          </div>
-          <div class="now-progress" aria-label="Auto blog poster progress: 18%">
-            <span style="width: 18%"><em>18%</em></span>
+    </header>
+    <main id="main" class="edition">
+      <section class="identity" aria-labelledby="greet">
+        <div>
+          <div class="location folio">Delhi, India <span><span id="clock"></span> IST</span></div>
+          <h1 id="greet">Asutosh <br>Pattanayak<span class="stop">.</span></h1>
+          <p class="position roles">
+            <span>Builder</span>
+            <span>Growth marketer</span>
+            <span>Trader</span>
+          </p>
+          <p class="intro-copy">I started <a class="brand-link" href="https://www.recl.app"><img src="assets/logos/recl.png" width="64" height="64" alt="">Recl</a> because I kept forgetting what I saved and learned online. I’m also building <a class="brand-link" href="https://dupgs.com/"><img src="assets/logos/dupgs.png" width="64" height="64" alt="">Dupgs</a> for students moving to Delhi and run <a class="brand-link" href="https://centrolmatrix.com/"><img src="assets/logos/centrol.png" width="64" height="64" alt="">Centrol Matrix</a> with two partners.</p>
+          <div class="mail">
+            <a href="mailto:asutooosh@gmail.com">asutooosh@gmail.com</a>
+          <button type="button" data-copy-email aria-label="Copy email address" title="Copy email">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10.5" height="10.5" rx="1.5"/><path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5"/></svg>
+          </button>
+          <span class="copy-status" role="status"></span>
+        </div>
+          <div class="socials" aria-label="Find me online">
+            <a class="s-github" href="https://github.com/asutoosh" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a class="s-x" href="https://x.com/asutoosh" target="_blank" rel="noopener" aria-label="X" title="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
+            <a class="s-linkedin" href="https://www.linkedin.com/in/asutosh-pattanayak/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a class="s-youtube" href="https://www.youtube.com/@asutoosh" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a class="s-upwork" href="https://www.upwork.com/freelancers/~018c86a1e163d35ee2" target="_blank" rel="noopener" aria-label="Upwork" title="Upwork"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg></a>
+            <button type="button" class="s-instagram" aria-label="Instagram" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></button>
+            <span class="ig-note" role="status"></span>
           </div>
         </div>
-        <div class="now-item">
-          <div class="now-item-top">
-            <div class="now-icon">🖼</div>
-            <div>
-              <div class="now-label">Image enhancer API</div>
-              <div class="now-desc">Open-source model deployment</div>
-            </div>
-          </div>
-          <div class="now-progress" aria-label="Image enhancer API progress: 42%">
-            <span style="width: 42%"><em>42%</em></span>
-          </div>
+        <div class="sketch collection" data-count="207">
+          <span class="print" style="--img:url('assets/collection/154.jpg')"><img src="assets/collection/154.jpg" data-n="154" width="413" height="680" alt="The Magician tarot card: For my next trick, I'll be turning my thoughts into reality" fetchpriority="high"><button type="button" class="change" aria-label="Change picture"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg><span>Change</span></button></span>
+          <span class="hand">from my collections<svg width="44" height="37" viewBox="0 0 44 37" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 30Q38 35 35 4m-7 9 7-10 6 10"/></svg></span>
         </div>
-        <div class="now-item">
-          <div class="now-item-top">
-            <div class="now-icon">🎬</div>
-            <div>
-              <div class="now-label">UGC ad generator</div>
-              <div class="now-desc">E-commerce content tool</div>
-            </div>
-          </div>
-          <div class="now-progress" aria-label="UGC ad generator progress: 27%">
-            <span style="width: 27%"><em>27%</em></span>
-          </div>
+      </section>
+      <section class="chapter selection" aria-labelledby="projects-title">
+        <div class="heading">
+          <h2 id="projects-title">Selected work</h2>
+          <a href="work.html">All case studies <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
         </div>
-        <div class="now-item">
-          <div class="now-item-top">
-            <div class="now-icon">🎙</div>
-            <div>
-              <div class="now-label">Whisper transcription</div>
-              <div class="now-desc">Custom audio pipeline</div>
-            </div>
-          </div>
-          <div class="now-progress" aria-label="Whisper transcription progress: 55%">
-            <span style="width: 55%"><em>55%</em></span>
-          </div>
-        </div>
-        <div class="now-item">
-          <div class="now-item-top">
-            <div class="now-icon">🔖</div>
-            <div>
-              <div class="now-label">X bookmark manager</div>
-              <div class="now-desc">Organize saved tweets</div>
-            </div>
-          </div>
-          <div class="now-progress" aria-label="X bookmark manager progress: 34%">
-            <span style="width: 34%"><em>34%</em></span>
-          </div>
-        </div>
-        <div class="now-item">
-          <div class="now-item-top">
-            <div class="now-icon">🧠</div>
-            <div>
-              <div class="now-label">Conscious Recall</div>
-              <div class="now-desc">Revisit consumed content via YT history</div>
-            </div>
-          </div>
-          <div class="now-progress" aria-label="Conscious Recall progress: 60%">
-            <span style="width: 60%"><em>60%</em></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="section-head">
-        <h2>Personal</h2>
-      </div>
-      <nav class="personal-links" aria-label="Personal pages">
-        <a href="books.html" class="personal-link-item">
-          <div>
-            <div class="item-name">Books</div>
-            <div class="link-desc">Books that have influenced my thinking and growth.</div>
-          </div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <a class="project-line" href="work.html#recl">
+          <span class="preview">
+            <img width="1024" height="576" src="assets/recl/recl-banner.jpg" alt="" loading="lazy">
+            <span class="mark recl"><img src="assets/logos/recl.png" width="64" height="64" alt="" loading="lazy" decoding="async"></span>
+          </span>
+          <h3><span class="folio">01 / Founder</span>Recl</h3>
+          <p>My AI memory app turns saved links into quizzes and reminders. Live now on iOS, Android, the web and as a Chrome extension.</p>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </a>
-        <a href="movies.html" class="personal-link-item">
-          <div>
-            <div class="item-name">Movies</div>
-            <div class="link-desc">Films and shows that have inspired and entertained me.</div>
-          </div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <a class="project-line" href="work.html#freya">
+          <span class="preview">
+            <img width="1572" height="962" src="assets/freyalive.png" alt="" loading="lazy">
+            <span class="mark freya"><img src="assets/freyalive.png" width="1572" height="962" alt="" loading="lazy" decoding="async"></span>
+          </span>
+          <h3><span class="folio">02 / Client work · UK</span>Freya Trades</h3>
+          <p>I built a live demo for a trading client. The funnel brought in 50+ sales and $5K+ in revenue.</p>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </a>
-        <a href="paintings.html" class="personal-link-item">
-          <div>
-            <div class="item-name">Paintings</div>
-            <div class="link-desc">Art and paintings I did in my free time,</div>
-          </div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <a class="project-line" href="work.html#dupgs">
+          <span class="preview">
+            <img width="800" height="408" src="assets/work/dupgs.jpg" alt="" loading="lazy">
+            <span class="mark dupgs"><img src="assets/logos/dupgs.png" width="64" height="64" alt="" loading="lazy" decoding="async"></span>
+          </span>
+          <h3><span class="folio">03 / Product builder</span>Dupgs</h3>
+          <p>I mapped 90+ Delhi University colleges so students can find a PG near campus.</p>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </a>
-        <a href="blog.html" class="personal-link-item">
-          <div>
-            <div class="item-name">Blogs</div>
-            <div class="link-desc">Sometimes I write myself, more posts coming soon.</div>
-          </div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <a class="project-line" href="work.html#centrol">
+          <span class="preview">
+            <img width="1024" height="576" src="assets/centrol/centrol-thumb.jpg" alt="" loading="lazy">
+            <span class="mark centrol"><img src="assets/logos/centrol.png" width="64" height="64" alt="" loading="lazy" decoding="async"></span>
+          </span>
+          <h3><span class="folio">04 / Studio partner</span>Centrol Matrix</h3>
+          <p>I run a studio with two partners. We build websites and apps, shoot products and make AI ads.</p>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </a>
-      </nav>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <p class="muted">
-          Inspired by:
-          <a class="inline-highlight-link" href="https://amritwt.me/" target="_blank" rel="noopener">Amrit</a>,
-          <a class="inline-highlight-link" href="https://www.adityajha.tech/" target="_blank" rel="noopener">Aditya</a>,
-          and
-          <a class="inline-highlight-link" href="https://ramx.in" target="_blank" rel="noopener">Ram</a>.
-        </p>
-      </div>
-    </div>
-  </footer>
-
+        <details class="more-work">
+          <summary>More projects <span class="folio">08</span></summary>
+          <ul class="project-index">
+            <li><a href="blog/giftfeels-ai-cartoon-ads.html"><img src="assets/giftfeels/giftfeels-thumb.jpg" width="960" height="568" alt="" loading="lazy" decoding="async"><span>GiftFeels<small>37+ ads and 7 dubs in a week</small></span></a></li>
+            <li><a href="blog/avika-ai-ugc-preorders.html"><img src="assets/avika/avika-thumb.jpg" width="960" height="478" alt="" loading="lazy" decoding="async"><span>Avika<small>₹20k in pre-orders, all refunded</small></span></a></li>
+            <li><a href="blog/everything-ive-built.html#dashboard"><img src="assets/dashboard.png" width="1484" height="957" alt="" loading="lazy" decoding="async"><span>Trading dashboard<small>Forex and crypto calls, 24/7</small></span></a></li>
+            <li><a href="blog/side-projects.html#calling"><img src="assets/aicalling%20agent.png" width="1024" height="928" alt="" loading="lazy" decoding="async"><span>AI calling agent<small>LiveKit and WhatsApp</small></span></a></li>
+            <li><a href="blog/side-projects.html#typing"><img src="assets/typing.png" width="413" height="290" alt="" loading="lazy" decoding="async"><span>Typing Smart<small>Android keyboard · Closed test</small></span></a></li>
+            <li><a href="blog/side-projects.html#pg-manager"><img src="assets/crm.png" width="420" height="268" alt="" loading="lazy" decoding="async"><span>PG Manager<small>CRM for PG owners · Beta</small></span></a></li>
+            <li><a href="blog/everything-ive-built.html#pg-sites"><img src="assets/pg.png" width="1671" height="864" alt="" loading="lazy" decoding="async"><span>PG websites<small>10–12 new clients a month</small></span></a></li>
+            <li><a href="blog/everything-ive-built.html#upcmts"><span class="initials" aria-hidden="true">upcmts</span><span>upcmts.com<small>First SaaS attempt · Expired</small></span></a></li>
+          </ul>
+          <p class="aside"><a href="blog/everything-ive-built.html">Every hack, flop and win, in order</a></p>
+        </details>
+      </section>
+      <section class="chapter iam" aria-labelledby="iam-title">
+        <h2 id="iam-title">Who I am</h2>
+        <p class="sr-only">I’m a builder, a growth marketer and a trader.</p>
+        <ol class="iam-lines">
+          <li class="iam-roll" aria-hidden="true">I’m <span class="roll"><span class="roll-track"><span>a builder</span><span>a growth marketer</span><span>a trader</span></span></span></li>
+          <li>I’m that fool who acts smart.</li>
+          <li>I’m the person you’ll forget five minutes after we meet.</li>
+          <li>I’m a <span class="app yt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228s6.228-2.796 6.228-6.228S15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>YouTube Music</span> guy, not a <s class="app sp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify</s> fan.</li>
+        </ol>
+      </section>
+      <section class="chapter receipts" aria-labelledby="receipts-title">
+        <h2 id="receipts-title">Receipts</h2>
+        <div class="figures">
+          <a href="blog/recl-shipped-4-platforms.html"><strong>4</strong>platforms for Recl</a>
+          <a href="https://live.freyatrades.page/"><strong>50+</strong>Freya sales</a>
+          <a href="https://freyatrades.page/"><strong>$5K+</strong>from the Freya funnel</a>
+          <a href="work.html#dupgs"><strong>90+</strong>DU colleges mapped</a>
+          <a href="https://dashboard.asutoosh.me/"><strong>40+</strong>traders use my dashboard daily</a>
+          <a href="blog/avika-ai-ugc-preorders.html"><strong>92K</strong>views on Avika’s reel</a>
+        </div>
+        <figure class="contributions">
+          <figcaption>
+            <span><a href="https://github.com/asutoosh">1,286 GitHub contributions</a> <span class="dates">9 Nov 2025 – 11 Nov 2026</span></span>
+            <span class="scale" aria-hidden="true">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+          </figcaption>
+          <div class="months" aria-hidden="true"></div>
+          <div id="graphGrid" role="img" aria-label="Daily GitHub contributions, November 2025 to November 2026"></div>
+          <script type="application/json" id="contrib-data">{"total":1286,"start":"2025-11-09","end":"2026-11-11","counts":[0,0,0,3,10,0,0,0,0,0,0,0,0,0,0,0,0,6,0,8,2,0,1,18,7,0,9,1,21,19,14,0,6,15,1,1,0,0,0,0,2,2,0,2,0,0,3,3,2,1,1,0,0,2,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,3,11,0,0,0,0,0,1,1,4,4,0,5,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,10,0,0,0,0,0,0,0,0,8,1,0,0,3,8,1,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,18,0,1,12,2,14,10,8,7,7,5,0,30,19,22,8,0,12,9,6,23,0,5,2,3,7,0,0,0,0,4,7,8,6,0,0,0,1,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,6,16,14,0,0,0,0,0,8,9,0,0,0,2,36,14,0,0,0,6,10,36,9,18,16,15,7,7,13,21,25,20,10,15,14,49,3,4,37,42,12,0,2,3,0,0,0,0,4,8,8,0,15,12,46,60,9,16,7,2,8,9,7,9,0,0,0,0,0,0,0,4,14,10,8,4,0,0,0,0,0,0]}</script>
+          <script>
+            // The saved GitHub year starts on a Sunday. Each column is one week.
+            (() => {
+              const {start, counts} = JSON.parse(document.getElementById('contrib-data').textContent);
+              const grid = document.getElementById('graphGrid');
+              const months = grid.previousElementSibling;
+              const active = counts.filter(Boolean).sort((a, b) => a - b);
+              const cuts = [0, .25, .5, .75].map(q => q ? active[Math.floor(active.length * q)] : 0);
+              const day = new Date(start);
+              const date = new Intl.DateTimeFormat('en-GB', {dateStyle: 'medium', timeZone: 'UTC'});
+              const month = new Intl.DateTimeFormat('en-GB', {month: 'short', timeZone: 'UTC'});
+              counts.forEach((n, i) => {
+                if (i % 7 === 0 && (!i || day.getUTCDate() <= 7) && i + 14 < counts.length) {
+                  const label = document.createElement('span');
+                  label.textContent = month.format(day);
+                  label.style.gridColumn = (i / 7 + 1) + ' / span 3';
+                  months.append(label);
+                }
+                const cell = document.createElement('i');
+                const level = cuts.filter(limit => n > limit).length;
+                cell.style.background = 'var(--g' + level + ')';
+                cell.title = date.format(day) + ' · ' + n + (n === 1 ? ' contribution' : ' contributions');
+                grid.append(cell);
+                day.setUTCDate(day.getUTCDate() + 1);
+              });
+            })();
+          </script>
+        </figure>
+      </section>
+      <section class="chapter" aria-labelledby="stack-title">
+        <h2 id="stack-title">What I do</h2>
+        <dl class="abilities">
+          <div><dt>Build</dt><dd>I build web and mobile apps, from the first screen to the paywall.<small>Next.js, Expo, Postgres, RevenueCat</small></dd></div>
+          <div><dt>Grow</dt><dd>I make AI UGC, test the opening seconds and run ads with real money to see what sells.<small>Meta Ads, Google Flow, Pixel, CAPI</small></dd></div>
+          <div><dt>Automate</dt><dd>I connect the tools behind a product, like the WhatsApp conversations and leads board at Dupgs.<small>Python, Node.js, n8n, Meta Cloud API</small></dd></div>
+        </dl>
+        <details class="stack">
+          <summary>Stack <span class="peek">
+            <span class="tool"><i style="--logo:url(assets/logos/stack/expo.svg)" aria-hidden="true"></i>Expo</span>
+            <span class="tool"><i style="--logo:url(assets/logos/stack/meta.svg)" aria-hidden="true"></i>Meta Ads</span>
+            <span class="tool"><i style="--logo:url(assets/logos/stack/postgresql.svg)" aria-hidden="true"></i>Postgres</span>
+            <span class="tool"><i style="--logo:url(assets/logos/stack/n8n.svg)" aria-hidden="true"></i>n8n</span>
+            <span class="tool"><i style="--logo:url(assets/logos/stack/ffmpeg.svg)" aria-hidden="true"></i>ffmpeg</span>
+          </span></summary>
+          <dl>
+            <div><dt>Growth</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/meta.svg)" aria-hidden="true"></i>Meta Ads + API</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/meta.svg)" aria-hidden="true"></i>Pixel + CAPI</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/dm-funnels.svg)" aria-hidden="true"></i>DM funnels</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/creative-testing.svg)" aria-hidden="true"></i>Creative testing</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/ad-localization.svg)" aria-hidden="true"></i>Ad localization</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/hinglish-copy.svg)" aria-hidden="true"></i>Hinglish copy</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/aso.svg)" aria-hidden="true"></i>ASO</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/seo.svg)" aria-hidden="true"></i>SEO</span>
+            </dd></div>
+            <div><dt>AI media</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/ai-ugc.svg)" aria-hidden="true"></i>AI UGC</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/gemini.svg)" aria-hidden="true"></i>Veo + Flow</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/gemini.svg)" aria-hidden="true"></i>Nano Banana</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/gemini.svg)" aria-hidden="true"></i>Gemini TTS</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/openai.svg)" aria-hidden="true"></i>GPT Image</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/bytedance.svg)" aria-hidden="true"></i>Seedance</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/kling.svg)" aria-hidden="true"></i>Kling</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/sarvam-tts.svg)" aria-hidden="true"></i>Sarvam TTS</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/ffmpeg.svg)" aria-hidden="true"></i>ffmpeg</span>
+            </dd></div>
+            <div><dt>Agents</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/claude.svg)" aria-hidden="true"></i>Claude Code</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/openai.svg)" aria-hidden="true"></i>Codex</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/cursor.svg)" aria-hidden="true"></i>Cursor</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/n8n.svg)" aria-hidden="true"></i>n8n</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/llm-pipelines.svg)" aria-hidden="true"></i>LLM pipelines</span>
+            </dd></div>
+            <div><dt>Apps</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/nextjs.svg)" aria-hidden="true"></i>Next.js</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/react.svg)" aria-hidden="true"></i>React</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/expo.svg)" aria-hidden="true"></i>React Native + Expo</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/android.svg)" aria-hidden="true"></i>Android</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/apple.svg)" aria-hidden="true"></i>iOS</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/revenuecat.svg)" aria-hidden="true"></i>RevenueCat</span>
+            </dd></div>
+            <div><dt>Backend</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/python.svg)" aria-hidden="true"></i>Python</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/nodejs.svg)" aria-hidden="true"></i>Node.js</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/fastapi.svg)" aria-hidden="true"></i>FastAPI</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/postgresql.svg)" aria-hidden="true"></i>Postgres + pgvector</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/mongodb.svg)" aria-hidden="true"></i>MongoDB</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/telegram.svg)" aria-hidden="true"></i>Telegram bots</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/whatsapp.svg)" aria-hidden="true"></i>WhatsApp bots</span>
+            </dd></div>
+            <div><dt>Cloud</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/aws.svg)" aria-hidden="true"></i>AWS</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/azure.svg)" aria-hidden="true"></i>Azure</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/google-cloud.svg)" aria-hidden="true"></i>Google Cloud</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/netlify.svg)" aria-hidden="true"></i>Netlify</span>
+            </dd></div>
+            <div><dt>Also</dt><dd>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/design.svg)" aria-hidden="true"></i>Design</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/communication.svg)" aria-hidden="true"></i>Communication</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/on-chain-tracking.svg)" aria-hidden="true"></i>On-chain tracking</span>
+              <span class="tool"><i style="--logo:url(assets/logos/stack/any-task.svg)" aria-hidden="true"></i>Give me any task, I'll get it done</span>
+            </dd></div>
+          </dl>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="now-title">
+        <div class="heading">
+          <h2 id="now-title">Now building</h2>
+          <a href="blog/side-projects.html">Side projects <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        </div>
+        <div class="notes">
+          <p>My goal for Recl is $10K in monthly recurring revenue. In November I <a href="blog/fixing-recl-onboarding.html">rebuilt the onboarding</a>, and far more people now make their first save. Next I’m working on getting them to come back, then on distribution.</p>
+          <p>At <a href="work.html#dupgs">Dupgs</a>, I’m getting PG owners on board through WhatsApp. At the <a href="work.html#centrol">studio</a>, we’re making ads for clients.</p>
+        </div>
+      </section>
+      <section class="chapter" aria-labelledby="blog-title">
+        <div class="heading">
+          <h2 id="blog-title">Latest writing</h2>
+          <a href="blog.html">All posts <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        </div>
+        <a class="essay" href="blog/fixing-recl-onboarding.html"><time datetime="2026-12-13">Dec 2026</time><span>I fixed Recl's onboarding. Here's what moved the numbers.</span><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        <a class="essay" href="blog/everything-ive-built.html"><time datetime="2026-12">Dec 2026</time><span>Everything I’ve built</span><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        <a class="essay" href="blog/side-projects.html"><time datetime="2026-12">Dec 2026</time><span>A keyboard, a calling agent and my other side projects</span><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        <a class="essay" href="blog/studio-ad-work.html"><time datetime="2026-12">Dec 2026</time><span>Ads, UGC and carousels from the studio</span><svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        <details class="earlier">
+          <summary>Earlier writing</summary>
+          <a class="story" href="blog/onboarding-is-revenue.html"><img src="assets/onboarding/onb-08.jpg" width="420" height="913" alt="" loading="lazy" decoding="async"><span>Onboarding is where an app makes its money. Here's what Recl's taught me.</span></a>
+          <a class="story" href="blog/ugc-hook-app-demo.html"><img src="assets/hook-demo/recl-hook-demo-ananya.jpg" width="420" height="746" alt="" loading="lazy" decoding="async"><span>The UGC hook + app demo format, frame by frame</span></a>
+          <a class="story" href="blog/x-replications.html"><img src="assets/x-replications/r04-apps-1.jpg" width="540" height="675" alt="" loading="lazy" decoding="async"><span>I sent my AI agents 20 viral X posts and said: make a Recl version of each</span></a>
+          <a class="story" href="blog/avika-ai-ugc-preorders.html"><img src="assets/avika/avika-thumb.jpg" width="960" height="478" alt="" loading="lazy" decoding="async"><span>An AI influencer, a jhula that didn't exist, and ₹20k in pre-orders</span></a>
+          <a class="story" href="blog/giftfeels-ai-cartoon-ads.html"><img src="assets/giftfeels/giftfeels-thumb.jpg" width="960" height="568" alt="" loading="lazy" decoding="async"><span>I made AI cartoon ads for GiftFeels. Here is every number.</span></a>
+          <a class="story" href="blog/recl-shipped-4-platforms.html"><img src="assets/recl/recl-banner.jpg" width="1024" height="576" alt="" loading="lazy" decoding="async"><span>I shipped Recl on web, Chrome, Android and iOS.</span></a>
+          <a class="story" href="blog-about.html"><img src="assets/whoami.png" width="1024" height="578" alt="" loading="lazy" decoding="async"><span>Who am I and how did I get here?</span></a>
+        </details>
+      </section>
+      <section class="chapter" aria-labelledby="more-title">
+        <h2 id="more-title">Around here</h2>
+        <div class="around">
+          <a href="books.html"><div class="cover">
+            <span aria-hidden="true">Rework</span>
+            <img src="https://covers.openlibrary.org/b/id/6679955-M.jpg" alt="Rework" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+          </div>Books</a>
+          <a href="movies.html"><div class="cover">
+            <span aria-hidden="true">Delhi Belly</span>
+            <img src="https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg" alt="3 Idiots" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+          </div>Movies</a>
+          <a href="paintings.html"><img src="assets/arts/image%20copy%202.png" width="960" height="1280" alt="My painting of a rainbow feather" loading="lazy" decoding="async">Paintings</a>
+          <a href="pnl.html"><svg viewBox="0 0 80 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 34v52h50M23 69l12-12 10 10 17-23"/>
+          </svg>Trading PnL</a>
+          <a href="life.html"><svg viewBox="0 0 80 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 40l4 4 8-9m-12 24 4 4 8-9m9-14h25M38 59h25M38 78h25"/>
+            <rect x="17" y="72" width="12" height="12" rx="2"/>
+          </svg>Life log</a>
+        </div>
+        <p class="aside">I also built <a href="https://dashboard.asutoosh.me/">dashboard.asutoosh.me</a>, a trading signal tracker that 40+ traders use daily.</p>
+        <p class="aside">The long version of <a href="blog/everything-ive-built.html">how I got here</a> and a few <a href="blog/things-i-believe.html">things I believe in</a>.</p>
+      </section>
+      <section class="chapter contact" id="contact" aria-labelledby="cta-title">
+        <p class="closing">You scrolled this far. Let's build something people pay for.</p>
+        <h2 id="cta-title">Contact</h2>
+        <p>Have a product to grow, ads to test or an idea to ship? Send me a message.</p>
+        <p class="aside">Open to freelance work</p>
+        <div class="mail">
+          <a href="mailto:asutooosh@gmail.com">asutooosh@gmail.com</a>
+          <button type="button" data-copy-email aria-label="Copy email address" title="Copy email">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="10.5" height="10.5" rx="1.5"/><path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5"/></svg>
+          </button>
+          <span class="copy-status" role="status"></span>
+        </div>
+        <div class="link-line"><a href="https://github.com/asutoosh">GitHub<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://x.com/asutoosh">X<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://www.linkedin.com/in/asutosh-pattanayak/">LinkedIn<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://www.youtube.com/@asutoosh">YouTube<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="https://www.upwork.com/freelancers/~018c86a1e163d35ee2">Upwork<svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </section>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Onboarding is where an app makes its money — Asutosh Pattanayak</title>
+  <meta name="description" content="Recl&#x27;s 28-screen onboarding, a hard vs free paywall test, and the numbers that show where a subscription app&#x27;s revenue leaks.">
+  <link rel="canonical" href="https://asutoosh.me/blog/onboarding-is-revenue.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Onboarding is where an app makes its money — Asutosh Pattanayak">
+  <meta property="og:description" content="Recl&#x27;s 28-screen onboarding, a hard vs free paywall test, and the numbers that show where a subscription app&#x27;s revenue leaks.">
+  <meta property="og:url" content="https://asutoosh.me/blog/onboarding-is-revenue.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Onboarding is where an app makes its money — Asutosh Pattanayak">
+  <meta name="twitter:description" content="Recl&#x27;s 28-screen onboarding, a hard vs free paywall test, and the numbers that show where a subscription app&#x27;s revenue leaks.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>Onboarding is where an app makes its money. Here's what Recl's taught me.</h1>
+          <p class="post-meta"><time datetime="2026-11">Nov 2026</time> · 7 min read · Onboarding, paywalls, Recl</p>
+        </header>
+
+        <p class="post-intro">
+          Most people treat onboarding like a tutorial. In a subscription app it's the sales page.
+          Recl's onboarding is 28 screens long, with the paywall at the end. Here is why, and what two weeks of real numbers did to my thinking.
+        </p>
+
+        <figure>
+          <div class="post-shots phone">
+            <img width="420" height="913" src="../assets/onboarding/onb-01.jpg" alt="Recl welcome screen: Remember what you watch, read, and save" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-02.jpg" alt="Goal question: What would make Recl most valuable to you?" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-03.jpg" alt="Interactive demo: tap Recl in the share sheet" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-04.jpg" alt="Recl files the saved video into a Neuroscience folder on its own" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-05.jpg" alt="Screen time question with a slider set to 4 hours a day" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-06.jpg" alt="When should Recl nudge you? Morning, lunch break, evening" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-07.jpg" alt="Loader: indexing your mind" loading="lazy">
+            <img width="420" height="913" src="../assets/onboarding/onb-08.jpg" alt="Plan reveal: A plan to find every save again" loading="lazy">
+          </div>
+          <figcaption>Real screens from a recording of Recl's iOS onboarding. Welcome → goal → demo → questions → plan.</figcaption>
+        </figure>
+
+        <h2>Why onboarding decides revenue</h2>
+        <p>
+          A subscription app only gets one moment when the person is curious, has time, and is ready to decide: the first session.
+          After that they close the app and you are competing with everything else on their phone.
+        </p>
+        <p>
+          So the big paywall apps don't put the price on screen one. They spend ten or twenty screens building intent first:
+          what's your goal, here's the problem, here's what it costs you, watch it work, here's <em>your</em> plan. Then the paywall.
+          By then you're not paying for "an app". You're unlocking a plan you just built.
+        </p>
+        <p>
+          Everything before the paywall is copy. Every question is either personalising the plan, getting a small yes, or collecting data you need later.
+        </p>
+
+        <h2>What Recl's onboarding does</h2>
+        <p><a href="recl-shipped-4-platforms.html">Recl</a> saves videos, reels and articles, summarises them, and brings the key ideas back before you forget. The onboarding goes like this:</p>
+        <ol>
+          <li><strong>Welcome and goal.</strong> "What would make Recl most valuable to you?" Remember more, learn faster, find my saves again, or stop wasting screen time.</li>
+          <li><strong>A different argument per goal.</strong> "Remember more" gets the forgetting curve. "Find it again" gets "where do your saves end up?" "Stop wasting time" gets a screen-time question and what that time could have been.</li>
+          <li><strong>Make it yours.</strong> Which apps you save from, which topics, which niches. Light or dark.</li>
+          <li><strong>An interactive demo.</strong> "Imagine you just watched something good." You tap Share, tap Recl, watch it scan, and see the video land in a folder on its own. You do the core loop before you've paid anything.</li>
+          <li><strong>The quiet questions.</strong> Screen time, country, how you heard about Recl, when to nudge you, how many days a week. Each one feeds the plan or the analytics.</li>
+          <li><strong>The close.</strong> A loader ("indexing your mind"), the plan reveal, sign in to "save your plan", then the plans screen with yearly preselected.</li>
+        </ol>
+        <p>
+          On 4 Nov I was close to cutting it down. I didn't. The goal is paid users, not a big pile of free ones, and a long onboarding filters for people who care.
+        </p>
+
+        <h2>The test I ended up running</h2>
+        <p>
+          The paywall has two modes I can flip per platform from a Telegram bot, no app update needed:
+        </p>
+        <ul>
+          <li><strong>Free mode:</strong> a Skip pill fades in after about 0.7 s. Skipping leads to a free tier: 3 full saves, 5 AI chats.</li>
+          <li><strong>Hard mode:</strong> no Skip. You can't save anything without Pro.</li>
+        </ul>
+        <p>From 28 Oct Android ran hard and iOS ran free. Here are the same days side by side. Small numbers, so read them as direction, not proof:</p>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th>2 Nov – 11 Nov</th><th class="num">Android (hard)</th><th class="num">iOS (free)</th></tr></thead>
+            <tbody>
+              <tr><td>Sign-ups</td><td class="num">15</td><td class="num">11</td></tr>
+              <tr><td>Finished onboarding</td><td class="num">0%</td><td class="num">73%</td></tr>
+              <tr><td>Saved at least 1 thing</td><td class="num">0%</td><td class="num">64%</td></tr>
+              <tr><td>Saved 3 or more</td><td class="num">0%</td><td class="num">45%</td></tr>
+              <tr><td>Paid</td><td class="num">0</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Over the whole hard-paywall run on Android (from 28 Oct): 22 sign-ups → <strong>11 reached the plans screen</strong> at the end of onboarding.
+        </p>
+        <p>
+          So the hard wall made the only sale. It also stranded 21 people. They never saw Recl work on their own saves, never got a recall reminder,
+          and can't be asked for a rating. Free mode got people using the app and made nothing.
+        </p>
+        <p>
+          One more data point from October: 6 of 15 iOS sign-ups quit <em>on the plans screen</em> within a minute, even with Skip right there.
+          The paywall was the exit.
+        </p>
+        <p>
+          On 11 Nov I moved Android to free mode too, with a 14-day comparison running. I'll post the result. <em>Update: <a href="fixing-recl-onboarding.html">here's what happened</a>.</em>
+        </p>
+
+        <h2>The whole funnel, end to end</h2>
+        <p>Real sign-ups from 18 Oct to 4 Nov (bots and test devices removed):</p>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th>Step</th><th class="num">Share of 43 sign-ups</th></tr></thead>
+            <tbody>
+              <tr><td>Finished onboarding</td><td class="num">51%</td></tr>
+              <tr><td>Saved at least one thing</td><td class="num">23%</td></tr>
+              <tr><td>Saved 3 or more</td><td class="num">19%</td></tr>
+              <tr><td>Came back in days 1–7</td><td class="num">28%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Half the people who signed up never finished onboarding. Of those who did, fewer than half saved anything.
+          That's where the money leaks. Not at the price.
+        </p>
+
+        <h2>Onboarding doesn't end at the paywall</h2>
+        <p>
+          The real "aha" in Recl isn't the plan reveal. It's the first time a video you saved comes back and you actually remember it.
+          So I counted the post-onboarding pushes too:
+        </p>
+        <ul>
+          <li><strong>Recall push</strong> ("Remember '&lt;title&gt;'? A 30-second recall"): opened by 28% (5 of 18).</li>
+          <li><strong>Generic daily push</strong>: opened by 0 of 31. I turned it off.</li>
+        </ul>
+        <p>
+          A notification about something <em>you</em> saved works. A notification about the app doesn't. That recall moment is what someone will pay for.
+        </p>
+
+        <h2>What I learned</h2>
+        <h3>1. Write onboarding like a sales page</h3>
+        <p>Every screen is a sentence in a pitch. If a screen doesn't personalise, persuade or collect something you'll use, cut it.</p>
+        <h3>2. Let people do the thing before you ask for money</h3>
+        <p>The interactive share demo is the most important screen we have. Reading "Recl summarises videos" is a claim. Tapping Share and watching it happen is proof.</p>
+        <h3>3. A hard paywall is a bet on traffic</h3>
+        <p>With thousands of installs a day, losing most of them at the paywall is fine if the rest pay. With 22 sign-ups it's a wall. Pick the mode for the traffic you have, not the one you want.</p>
+        <h3>4. The metric after the paywall is the first save</h3>
+        <p>Someone who never saves never sees value, so they never pay later. Activation is the number to watch, not just conversion.</p>
+        <h3>5. Make the reveal about them</h3>
+        <p>"A plan to find every save again," built from their topics and their screen time, turns the paywall into "unlock your plan".</p>
+        <h3>6. Kill any notification that doesn't earn a tap</h3>
+        <p>0 out of 31 is a clear answer. Bad pushes train people to ignore the good ones.</p>
+
+        <div class="post-callout">
+          <p><strong>If you're building onboarding for a paid app:</strong></p>
+          <ul>
+            <li>Ask for the goal first and branch the story on it.</li>
+            <li>Put an interactive demo of the core loop before sign-in.</li>
+            <li>Ask "how did you hear about us?" in onboarding. It's the cheapest attribution you'll get.</li>
+            <li>End on a personalised plan, then sign-in, then the paywall.</li>
+            <li>Make the paywall mode switchable from the server, so you can test without waiting for app review.</li>
+            <li>Track three steps: finished onboarding, first save (your core action), first return.</li>
+          </ul>
+        </div>
+
+        <div class="post-links">
+          Try Recl: <a href="https://www.recl.app" target="_blank" rel="noopener">recl.app</a> ·
+          <a href="https://play.google.com/store/apps/details?id=app.recl.mobile" target="_blank" rel="noopener">Google Play</a> ·
+          <a href="https://apps.apple.com/app/id6804185109" target="_blank" rel="noopener">App Store</a><br>
+          More: <a href="recl-shipped-4-platforms.html">I shipped Recl on 4 platforms.</a> ·
+          <a href="ugc-hook-app-demo.html">The UGC hook + app demo format, frame by frame</a>
+        </div>
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a rel="prev" href="ugc-hook-app-demo.html"><span class="folio">← Previous post</span>The UGC hook + app demo format, frame by frame</a>
+        <a rel="next" href="studio-ad-work.html"><span class="folio">Next post →</span>Ads, UGC and carousels from the studio</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

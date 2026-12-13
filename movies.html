@@ -1,157 +1,344 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Films and shows that have inspired and entertained Asutosh Pattanayak.">
-  <meta name="color-scheme" content="dark light">
-  <title>Movies — Asutosh Pattanayak</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Movies and shows — Asutosh Pattanayak</title>
+  <meta name="description" content="My watchlist and the films and series I recommend, including Delhi Belly, Asur and The Railway Man.">
+  <link rel="canonical" href="https://asutoosh.me/movies.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Movies and shows — Asutosh Pattanayak">
+  <meta property="og:description" content="My watchlist and the films and series I recommend, including Delhi Belly, Asur and The Railway Man.">
+  <meta property="og:url" content="https://asutoosh.me/movies.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Movies and shows — Asutosh Pattanayak">
+  <meta name="twitter:description" content="My watchlist and the films and series I recommend, including Delhi Belly, Asur and The Railway Man.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .watch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-    @media (max-width: 680px) { .watch-grid { grid-template-columns: 1fr; } }
-    .watch-item { display: flex; gap: var(--space-3); align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
-    .watch-item:last-child { border-bottom: none; }
-    .watch-cover { width: 54px; height: 72px; border-radius: 0.55rem; border: 1px solid var(--border); object-fit: cover; background: var(--surface-soft); flex-shrink: 0; }
-    .watch-meta { display: grid; gap: 0.12rem; }
-    .watch-name { font-weight: 600; color: var(--text); font-size: var(--text-sm); }
-    .watch-note { color: var(--muted); font-size: var(--text-xs); }
-  </style>
 </head>
 <body>
-  <a href="#main" class="sr-only">Skip to main content</a>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <nav class="bottom-dock" aria-label="Main navigation">
-    <a href="index.html" class="dock-item" aria-label="Home" title="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    </a>
-    <a href="builds.html" class="dock-item" aria-label="Builds" title="Builds">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M10 14h4"/></svg>
-    </a>
-    <a href="blog.html" class="dock-item" aria-label="Blog" title="Blog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    </a>
-    <a href="pnl.html" class="dock-item" aria-label="PnL" title="Trading PnL">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    </a>
-    <span class="dock-divider"></span>
-    <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-    </a>
-    <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="X" title="X">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </a>
-    <button id="themeToggle" class="dock-item" role="switch" aria-checked="false" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-  </nav>
-
-  <main id="main">
-    <section class="container hero" data-reveal>
-      <div class="eyebrow">Personal</div>
-      <h1>Movies</h1>
-      <p class="lead">Stuff I watch (and want to watch). I’ll add real cover photos later — using dummy posters for now.</p>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="personal-page-list">
-
-        <div>
-          <div class="personal-section-title">Game</div>
-          <div class="watch-grid">
-            <div class="watch-item">
-              <img class="watch-cover" src="https://picsum.photos/seed/detroit/160/220" alt="Detroit: Become Human cover (placeholder)" loading="lazy">
-              <div class="watch-meta">
-                <div class="watch-name">Detroit: Become Human</div>
-                <div class="watch-note">Game</div>
-              </div>
-            </div>
-            <div class="watch-item">
-              <img class="watch-cover" src="https://picsum.photos/seed/awayout/160/220" alt="A Way Out cover (placeholder)" loading="lazy">
-              <div class="watch-meta">
-                <div class="watch-name">A Way Out</div>
-                <div class="watch-note">Game</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="personal-section-title">Bollywood</div>
-          <div class="watch-grid">
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/tamasha/160/220" alt="Tamasha cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Tamasha</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/shivay/160/220" alt="Shivay cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Shivay (Ajay Devgan)</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/3idiots/160/220" alt="3 Idiots cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">3 Idiots</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/tumk/160/220" alt="TUMK cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">TUMK</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/highway/160/220" alt="Highway cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Highway (Alia Bhatt)</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/wasseypur/160/220" alt="Gangs of Wasseypur cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Gangs of Wasseypur</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/aladdin/160/220" alt="Aladdin cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Aladdin</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/batman/160/220" alt="Batman cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Batman</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/fastfurious/160/220" alt="Fast and Furious cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Fast and Furious</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/rednotice/160/220" alt="Red Notice cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Red Notice</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/tumbbad/160/220" alt="Tumbbad cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Tumbbad</div><div class="watch-note">Bollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/manjummel/160/220" alt="Manjummel Boys cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Manjummel Boys</div><div class="watch-note">Bollywood</div></div></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="personal-section-title">Hollywood</div>
-          <div class="watch-grid">
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/parasite/160/220" alt="Parasite cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Parasite</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/socialnetwork/160/220" alt="The Social Network cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">The Social Network</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/taxidriver/160/220" alt="Taxi Driver cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Taxi Driver</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/youngsheldon/160/220" alt="Young Sheldon cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Young Sheldon</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/johnwick/160/220" alt="John Wick cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">John Wick</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/percyjackson/160/220" alt="Percy Jackson cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Percy Jackson</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/harrypotter/160/220" alt="Harry Potter cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Harry Potter</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/finaldestination/160/220" alt="Final Destination cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Final Destination</div><div class="watch-note">Hollywood</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/fightclub/160/220" alt="Fight Club cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Fight Club</div><div class="watch-note">Hollywood</div></div></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="personal-section-title">Anime</div>
-          <div class="watch-grid">
-            <div class="watch-item">
-              <img class="watch-cover" src="https://picsum.photos/seed/codegeass/160/220" alt="Code Geass cover (placeholder)" loading="lazy">
-              <div class="watch-meta">
-                <div class="watch-name">Code Geass</div>
-                <div class="watch-note">Anime</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <div class="personal-section-title">My recommended movies</div>
-          <div class="watch-grid">
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/delhibelly/160/220" alt="Delhi Belly cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Delhi Belly</div><div class="watch-note">Recommended</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/gogogoa/160/220" alt="Gogo Goa Gone cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Gogo Goa Gone</div><div class="watch-note">Recommended</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/wasseypur2/160/220" alt="Gangs of Wasseypur cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Gangs of Wasseypur</div><div class="watch-note">Recommended</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/dictator/160/220" alt="The Dictator cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">The Dictator</div><div class="watch-note">Recommended</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/rednotice2/160/220" alt="Red Notice cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Red Notice</div><div class="watch-note">Recommended</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/hangover/160/220" alt="Hangover cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Hangover</div><div class="watch-note">Recommended</div></div></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="personal-section-title">My recommended webseries</div>
-          <div class="watch-grid">
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/asur/160/220" alt="Asur cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Asur</div><div class="watch-note">Webseries</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/hanuman/160/220" alt="Legends of Hanuman cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Legends of Hanuman (Hotstar Specials)</div><div class="watch-note">Webseries</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/sacredgames/160/220" alt="Sacred Games cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Sacred Games</div><div class="watch-note">Webseries</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/kaalapaani/160/220" alt="Kaala Paani cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Kaala Paani</div><div class="watch-note">Webseries</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/strangerthings/160/220" alt="Stranger Things cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">Stranger Things</div><div class="watch-note">Webseries</div></div></div>
-            <div class="watch-item"><img class="watch-cover" src="https://picsum.photos/seed/railwayman/160/220" alt="The Railway Man cover (placeholder)" loading="lazy"><div class="watch-meta"><div class="watch-name">The Railway Man</div><div class="watch-note">Webseries</div></div></div>
-          </div>
-        </div>
-
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
       </div>
-    </section>
-  </main>
-
+    </header>
+    <main id="main" class="edition">
+      <div class="opener">
+        <h1>Movies &amp; shows<span class="stop">.</span></h1>
+        <p class="standfirst">The ones I recommend, what’s on my watchlist and a couple of games.</p>
+      </div>
+      <section class="chapter">
+        <h2>Movies I recommend</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Delhi Belly</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/8/82/Delhi_belly_poster.jpg" alt="Delhi Belly" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Delhi Belly</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Gogo Goa Gone</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/5/5e/Go_Goa_Gone_poster.jpg" alt="Gogo Goa Gone" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Gogo Goa Gone</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Gangs of Wasseypur</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/6/6a/Gangs_of_Wasseypur_poster.jpg" alt="Gangs of Wasseypur" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Gangs of Wasseypur</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Dictator</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/4/4b/The_Dictator_Poster.jpg" alt="The Dictator" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Dictator</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Red Notice</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Red_Notice_-_film_promotional_image.jpg" alt="Red Notice" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Red Notice</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Hangover</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/b/b9/Hangoverposter09.jpg" alt="Hangover" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Hangover</strong>
+          </li>
+        </ul>
+      </section>
+      <section class="chapter">
+        <h2>Series I recommend</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Asur</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/en/thumb/6/69/Asur_Title.jpg/330px-Asur_Title.jpg" alt="Asur" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Asur</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Legends of Hanuman (Hotstar Specials)</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/en/thumb/2/23/The_Legend_of_Hanuman_Poster.jpeg/330px-The_Legend_of_Hanuman_Poster.jpeg" alt="Legends of Hanuman (Hotstar Specials)" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Legends of Hanuman (Hotstar Specials)</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Sacred Games</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Sacred_Games_Title.png/330px-Sacred_Games_Title.png" alt="Sacred Games" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Sacred Games</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Kaala Paani</span>
+            </div>
+            <strong>Kaala Paani</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Stranger Things</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Stranger_Things_logo.png/330px-Stranger_Things_logo.png" alt="Stranger Things" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Stranger Things</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Railway Man</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/en/thumb/a/a8/The_Railway_Men_Poster.jpg/330px-The_Railway_Men_Poster.jpg" alt="The Railway Man" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Railway Man</strong>
+          </li>
+        </ul>
+      </section>
+      <section class="chapter">
+        <h2>Bollywood</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Tamasha</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Tamasha_%28film_poster%29.jpg" alt="Tamasha" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Tamasha</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Shivay (Ajay Devgan)</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/a/a1/Ajay_Devgan%27s_Shivaay_poster.jpg" alt="Shivay (Ajay Devgan)" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Shivay (Ajay Devgan)</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">3 Idiots</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/d/df/3_idiots_poster.jpg" alt="3 Idiots" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>3 Idiots</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">TUMK</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/b/b6/Tu_Jhoothi_Main_Makkaar_Title_Card.jpeg" alt="TUMK" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>TUMK</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Highway (Alia Bhatt)</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/7/72/Highway_Hindi_Film_Poster.jpg" alt="Highway (Alia Bhatt)" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Highway (Alia Bhatt)</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Gangs of Wasseypur</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/6/6a/Gangs_of_Wasseypur_poster.jpg" alt="Gangs of Wasseypur" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Gangs of Wasseypur</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Aladdin</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/9/9a/Aladdin_%28Official_2019_Film_Poster%29.png" alt="Aladdin" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Aladdin</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Batman</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/f/ff/The_Batman_%28film%29_poster.jpg" alt="Batman" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Batman</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Fast and Furious</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/5/54/Fast_and_the_furious_poster.jpg" alt="Fast and Furious" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Fast and Furious</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Red Notice</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Red_Notice_-_film_promotional_image.jpg" alt="Red Notice" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Red Notice</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Tumbbad</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Tumbbad_poster.jpg" alt="Tumbbad" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Tumbbad</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Manjummel Boys</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/9/99/Manjummel_Boys_poster.jpg" alt="Manjummel Boys" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Manjummel Boys</strong>
+          </li>
+        </ul>
+      </section>
+      <section class="chapter">
+        <h2>Hollywood</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Parasite</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png" alt="Parasite" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Parasite</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Social Network</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/8/8c/The_Social_Network_film_poster.png" alt="The Social Network" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Social Network</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Taxi Driver</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/3/33/Taxi_Driver_%281976_film_poster%29.jpg" alt="Taxi Driver" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Taxi Driver</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Young Sheldon</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Young_Sheldon_logo.svg/330px-Young_Sheldon_logo.svg.png" alt="Young Sheldon" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Young Sheldon</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">John Wick</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/9/98/John_Wick_TeaserPoster.jpg" alt="John Wick" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>John Wick</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Percy Jackson</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Percy_Jackson_%26_the_Olympians_The_Lightning_Thief_poster.jpg" alt="Percy Jackson" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Percy Jackson</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Harry Potter</span>
+              <img src="https://thumb.wikimedia.org/wikipedia/en/thumb/7/7a/Harry_Potter_and_the_Philosopher%27s_Stone_banner.jpg/330px-Harry_Potter_and_the_Philosopher%27s_Stone_banner.jpg" alt="Harry Potter" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Harry Potter</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Final Destination</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/a/a3/Final_Destination_movie.jpg" alt="Final Destination" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Final Destination</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Fight Club</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg" alt="Fight Club" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Fight Club</strong>
+          </li>
+        </ul>
+      </section>
+      <section class="chapter">
+        <h2>Anime</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Code Geass</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/7/74/Code_Geass_R1_box_set_cover.jpg" alt="Code Geass" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Code Geass</strong>
+          </li>
+        </ul>
+      </section>
+      <section class="chapter">
+        <h2>Games</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Detroit: Become Human</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/e/ee/Detroit_Become_Human.jpg" alt="Detroit: Become Human" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Detroit: Become Human</strong>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">A Way Out</span>
+              <img src="https://upload.wikimedia.org/wikipedia/en/8/83/A_Way_Out_Logo.jpg" alt="A Way Out" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>A Way Out</strong>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

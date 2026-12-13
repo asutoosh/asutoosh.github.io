@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>A keyboard, a calling agent and my other side projects — Asutosh Pattanayak</title>
+  <meta name="description" content="Why I made Typing Smart, PG Manager and a LiveKit calling agent, plus the tools still in progress and 30 Din Baaki for GiftFeels.">
+  <link rel="canonical" href="https://asutoosh.me/blog/side-projects.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A keyboard, a calling agent and my other side projects — Asutosh Pattanayak">
+  <meta property="og:description" content="Why I made Typing Smart, PG Manager and a LiveKit calling agent, plus the tools still in progress and 30 Din Baaki for GiftFeels.">
+  <meta property="og:url" content="https://asutoosh.me/blog/side-projects.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="A keyboard, a calling agent and my other side projects — Asutosh Pattanayak">
+  <meta name="twitter:description" content="Why I made Typing Smart, PG Manager and a LiveKit calling agent, plus the tools still in progress and 30 Din Baaki for GiftFeels.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>A keyboard, a calling agent and my other side projects</h1>
+          <p class="post-meta"><time datetime="2026-12">Dec 2026</time> · 3 min read</p>
+        </header>
+
+        <p class="post-intro">I wanted to rewrite a sentence in English while I was typing it. Somehow I ended up with an Android keyboard on the Play Store. In closed testing, to be precise.</p>
+
+        <h2 id="typing">Typing Smart</h2>
+        <p>I struggled with English. The typing enhancer I wrote about in <a href="../blog-about.html">my old intro</a> was just for me. At the time I said I’d put it on the Play Store when I got some time.</p>
+        <p>Well, I did. I called it <strong>Typing Smart</strong>. It’s a GPT wrapper that sits in the keyboard. It suggests things as you type, rewrites a sentence and translates it automatically.</p>
+        <figure class="console-shot"><img src="../assets/typing.png" width="413" height="290" alt="Typing Smart in the Google Play Console" loading="lazy" decoding="async"></figure>
+        <figure><div aria-label="Typing Smart app screenshots" class="post-shots">
+        <img alt="Typing Smart app permission screen" height="1280" loading="lazy" src="../assets/app/1.%20app_permission.png" width="636"/>
+        <img alt="Typing Smart interface screen" height="1280" loading="lazy" src="../assets/app/2.interface.png" width="636"/>
+        <img alt="Typing Smart app icon and preview" height="1280" loading="lazy" src="../assets/app/3.%20icon.png" width="636"/>
+        <img alt="Typing Smart UI screen" height="1280" loading="lazy" src="../assets/app/4.%20ui.png" width="636"/>
+        </div><figcaption>Typing Smart on Android.</figcaption></figure>
+        <p>Part of the reason I kept going with it was to learn Android. It runs on Android 14 and up. I put it on <a href="https://play.google.com/apps/testing/com.smartai.keyboard.v2">Google Play under Jlnx Studios</a>. That link is for the closed test.</p>
+
+        <h2 id="pg-manager">PG Manager</h2>
+        <p>I’d already made websites for a PG owner in Delhi. With Kangaroo Housing the question was how to get him new clients. With PG Manager it was what he’d need to keep track of once people moved in.</p>
+        <p>Who’s staying in the PG? Who’s paid? How much of it is occupied? I put the tenants, payments and occupancy in one app.</p>
+        <figure class="console-shot"><img src="../assets/crm.png" width="420" height="268" alt="PG Manager in the Google Play Console" loading="lazy" decoding="async"></figure>
+        <figure><div aria-label="PG Manager CRM screenshots" class="post-shots">
+        <img alt="PG Manager CRM open screen" height="1280" loading="lazy" src="../assets/crm/1.%20open.png" width="636"/>
+        <img alt="PG Manager CRM UI screen" height="1280" loading="lazy" src="../assets/crm/2.%20ui.png" width="636"/>
+        <img alt="PG Manager CRM reports screen" height="1280" loading="lazy" src="../assets/crm/3.%20reportsimage.png" width="636"/>
+        <img alt="PG Manager CRM monetization screen" height="1280" loading="lazy" src="../assets/crm/monetize.png" width="636"/>
+        </div><figcaption>PG Manager, from the opening screen to reports.</figcaption></figure>
+        <p>That’s the other app under Jlnx Studios. <a href="https://play.google.com/apps/testing/com.pgmanager.crm">PG Manager is in beta</a>. If you’re a student looking for a PG near your college, that’s a different thing I built called <a href="https://dupgs.com/">Dupgs</a>.</p>
+
+        <h2 id="calling">What happens after the call?</h2>
+        <p>One thing I’m working on for Dupgs is getting PG owners on board through calls and WhatsApp. I also built a small AI calling agent on LiveKit to qualify leads.</p>
+        <p>It calls the lead, qualifies them and follows up on WhatsApp. I can look at the dashboard to see how the call went. If I want to follow along as it happens, every call event goes to Telegram.</p>
+        <figure class="call"><img src="../assets/aicalling%20agent.png" width="1024" height="928" loading="lazy" alt="AI voice agent on a call"><figcaption>The calling agent. I still count this one as a side project.</figcaption></figure>
+
+        <h2 id="pipeline">What’s left on my “now building” list</h2>
+        <p>I used to put a progress bar next to each of these on my homepage. The funny one is the UGC ad generator. I had it down at 27%, and we’ve already used the pipeline to make ads for clients.</p>
+        <p>As a tool for e-commerce, it’s still on the list. The part we use at <a href="https://centrolmatrix.com/">Centrol Matrix</a> takes a reference ad, makes the stills with GPT Image, animates them with Seedance, Kling or Wan, and puts the clips together with ffmpeg. We’ve used it for jeans and T-shirt ads.</p>
+        <p>When I last marked them up, Whisper was at 55%, the image enhancer at 42% and the blog poster at 18%. I’m putting together a custom audio pipeline to transcribe with <strong>Whisper</strong>. For the <strong>image enhancer API</strong> I’m deploying an open-source model. And the <strong>auto blog poster</strong> is for publishing to WordPress and automating the SEO.</p>
+
+        <h2 id="serial">30 Din Baaki</h2>
+        <p>And yes, there was a love story on the same list as an image enhancer API.</p>
+        <p>I ran marketing for <a href="https://giftfeels.com">GiftFeels</a>, where you send someone an interactive gift link. I was already making short family dramas in Hinglish for the ads. <em>30 Din Baaki</em> is a Hinglish love story I’m doing as a serial for GiftFeels.</p>
+        <p>That one’s easier to measure. I’m on <strong>episode 16 of 30</strong>.</p>
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a rel="prev" href="studio-ad-work.html"><span class="folio">← Previous post</span>Ads, UGC and carousels from the studio</a>
+        <a rel="next" href="everything-ive-built.html"><span class="folio">Next post →</span>Everything I’ve built</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

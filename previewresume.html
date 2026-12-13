@@ -1,35 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asutosh Pattanayak - Resume</title>
-
-  <!-- Same Inter stack as index.html / styles.css -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Project and skills overview — Asutosh Pattanayak</title>
+  <meta name="description" content="A second print layout covering my projects, education and freelance experience.">
+  <link rel="canonical" href="https://asutoosh.me/previewresume.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Project and skills overview — Asutosh Pattanayak">
+  <meta property="og:description" content="A second print layout covering my projects, education and freelance experience.">
+  <meta property="og:url" content="https://asutoosh.me/previewresume.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Project and skills overview — Asutosh Pattanayak">
+  <meta name="twitter:description" content="A second print layout covering my projects, education and freelance experience.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="robots" content="noindex">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
+    .page{
       --text-strong:#0b0b0b;
       --text:#171717;
       --text-soft:#2a2a2a;
       --muted:#5d5d5d;
-      --light:#868686;
+      --light:#666666;
       --line:#cfcfcf;
       --bg:#ffffff;
       --icon-email:#1e3a8a;
       --icon-phone:#9f1239;
       --icon-web:#0f766e;
-      --icon-linkedin:#4c1d95;
+      --icon-linkedin:#363636;
       --icon-upwork:#166534;
       --icon-github:#111827;
     }
 
-    * { box-sizing: border-box; }
 
-    body{
+
+    .page{
       margin:0;
       background:#ececec;
       font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -39,48 +55,6 @@
       color:var(--text);
       text-rendering:optimizeLegibility;
       -webkit-font-smoothing:antialiased;
-    }
-
-    .top-actions{
-      width:min(210mm, calc(100vw - 24px));
-      margin:18px auto 10px;
-      display:grid;
-      gap:8px;
-    }
-
-    .action-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-
-    .home-btn,
-    .version-btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:0.58rem 0.95rem;
-      border-radius:999px;
-      border:1px solid rgba(17, 17, 17, 0.12);
-      background:rgba(255,255,255,0.72);
-      color:#111;
-      text-decoration:none;
-      font-size:0.9rem;
-      font-weight:600;
-      backdrop-filter:blur(10px) saturate(120%);
-      box-shadow:0 10px 24px rgba(0,0,0,0.08);
-    }
-
-    .home-btn:hover,
-    .version-btn:hover{
-      background:rgba(255,255,255,0.9);
-    }
-
-    .version-btn.is-active{
-      background:#111;
-      color:#fff;
-      border-color:#111;
-      box-shadow:0 10px 24px rgba(0,0,0,0.14);
     }
 
     .page{
@@ -339,22 +313,12 @@
     }
 
     @media (max-width:720px){
-      .top-actions{
-        width:calc(100vw - 16px);
-        margin:8px auto 6px;
-      }
       .page{
         width:100%;
         max-width:100%;
         min-height:0;
         margin:0;
         padding:14mm 10mm;
-      }
-      .home-btn{
-        width:100%;
-      }
-      .version-btn{
-        flex:1 1 0;
       }
       .header{
         grid-template-columns:80px 1fr;
@@ -374,11 +338,8 @@
     }
 
     @media print{
-      body{
+      .page{
         background:#fff;
-      }
-      .top-actions{
-        display:none;
       }
       .page{
         margin:0;
@@ -396,31 +357,57 @@
       size:A4;
       margin:0;
     }
+  
+    .page { max-width:100%; color-scheme:light; overflow-wrap:anywhere; }
+    .page * { min-width:0; }
+    @media (max-width: 36rem) {
+      .page { padding:1rem; }
+      .page .header, .page .top { display:block; }
+    }
+    @media print {
+      .site-header, .divider, .skip-link { display:none; }
+      .frame { width:100%; border:0; }
+    }
   </style>
 </head>
 <body>
-  <div class="top-actions">
-    <div class="action-row">
-      <a class="home-btn" href="index.html">Back Home</a>
-    </div>
-    <div class="action-row">
-      <a class="version-btn" href="resume.html">V1</a>
-      <a class="version-btn is-active" href="previewresume.html">V2</a>
-    </div>
-  </div>
-  <div class="page">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+    <div class="page">
     <div class="header">
       <div class="photo" aria-label="Profile photo">
-        <img src="assets/profilepic.png" alt="Asutosh Pattanayak">
+        <img loading="lazy" width="200" height="200" src="assets/profilepic.png" alt="Asutosh Pattanayak">
       </div>
 
       <div class="top">
         <h1>Asutosh Pattanayak</h1>
-        <div class="dob">📅 12 September 2005</div>
+        <div class="dob">12 September 2005</div>
 
         <div class="contacts">
           <div class="row">
-            <a href="mailto:asutoshpattanayak806@gmail.com"><span class="icon icon-email">📧</span>asutoshpattanayak806@gmail.com</a>
+            <a href="mailto:asutooosh@gmail.com"><span class="icon icon-email">📧</span>asutooosh@gmail.com</a>
             <span class="sep">|</span>
             <a href="tel:+917847041321"><span class="icon icon-phone">📞</span>+91 7847041321</a>
           </div>
@@ -637,5 +624,9 @@
       </div>
     </div>
   </div>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>

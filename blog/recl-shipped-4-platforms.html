@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>I shipped Recl on four platforms — Asutosh Pattanayak</title>
+  <meta name="description" content="Six months and 818 commits. What happened when I launched my AI memory app on web, Chrome, Android and iOS.">
+  <link rel="canonical" href="https://asutoosh.me/blog/recl-shipped-4-platforms.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="I shipped Recl on four platforms — Asutosh Pattanayak">
+  <meta property="og:description" content="Six months and 818 commits. What happened when I launched my AI memory app on web, Chrome, Android and iOS.">
+  <meta property="og:url" content="https://asutoosh.me/blog/recl-shipped-4-platforms.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="I shipped Recl on four platforms — Asutosh Pattanayak">
+  <meta name="twitter:description" content="Six months and 818 commits. What happened when I launched my AI memory app on web, Chrome, Android and iOS.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>I shipped Recl on web, Chrome, Android and iOS.</h1>
+          <p class="post-meta"><time datetime="2026-11">Nov 2026</time> · 6 min read · Product, indie apps, lessons</p>
+        </header>
+
+        <p class="post-intro">
+          Six months, 818 commits, four platforms. And a lesson I keep relearning: shipping is the easy part now.
+        </p>
+
+        <figure>
+          <img width="1024" height="576" src="../assets/recl/recl-banner.jpg" alt="Recl: Save what matters. Recall it forever." loading="lazy">
+        </figure>
+
+        <h2>What Recl is</h2>
+        <p>
+          I save a lot. Watch Later, saved reels, screenshots. I remember almost none of it.
+        </p>
+        <p>
+          <a href="https://www.recl.app" target="_blank" rel="noopener">Recl</a> fixes that. Share any YouTube video, reel, TikTok,
+          X post or article into it. It writes a summary (TL;DR, key points, chapters), quizzes you, and nudges you to recall it
+          later with spaced repetition. You can also ask questions to your whole library and get answers with sources.
+        </p>
+        <p>
+          It started on my own "Now Building" list as <em>Conscious Recall</em>, a tool to revisit what I watched on YouTube.
+          Then it grew into Recl.
+        </p>
+
+        <figure>
+          <div class="post-shots">
+            <img width="360" height="782" src="../assets/recl/01-key-points.jpg" alt="Recl key points summary screen" loading="lazy">
+            <img width="360" height="782" src="../assets/recl/02-any-app.jpg" alt="Save from any app with the share sheet" loading="lazy">
+            <img width="360" height="782" src="../assets/recl/03-saved-it.jpg" alt="Saved confirmation screen" loading="lazy">
+            <img width="360" height="782" src="../assets/recl/05-ask-your-saves.jpg" alt="Ask questions across your saves" loading="lazy">
+          </div>
+          <figcaption>App Store screenshots.</figcaption>
+        </figure>
+
+        <h2>What I shipped</h2>
+        <ul>
+          <li><strong>Web app</strong>, launched 5 May 2026</li>
+          <li><strong>Chrome extension</strong></li>
+          <li><strong>Android app</strong> on <a href="https://play.google.com/store/apps/details?id=app.recl.mobile" target="_blank" rel="noopener">Google Play</a> (Oct 2026)</li>
+          <li><strong>iOS app</strong> on the <a href="https://apps.apple.com/app/id6804185109" target="_blank" rel="noopener">App Store</a> (Oct 2026)</li>
+          <li>20 languages, saving from the share sheet on both phones, a Word of the Day widget, an Instagram DM bot that saves links you send it, and a creator referral program</li>
+        </ul>
+        <p>
+          <strong>Built with:</strong> Next.js and React for the web, Expo / React Native for the phones.
+        </p>
+        <p>
+          818 commits and ~340 pull requests, 415 commits in September alone. I built it with AI coding agents:
+          Claude Code, Codex and Cursor. I decided what to build, reviewed, tested and shipped. The agents did a lot of the typing.
+        </p>
+
+        <h2>The funnel</h2>
+        <p>
+          I copied the playbook of the big paywall apps: a long, animated onboarding that builds intent, then a hard paywall
+          at the end. $9.99 a month or $69.99 a year, no free trial.
+        </p>
+
+        <h2>The numbers</h2>
+        <p>Late Oct to early Nov 2026, from Play Console and RevenueCat:</p>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Play Store listing impressions (28 days)</td><td class="num">~1,080</td></tr>
+              <tr><td>Android installs (28 days)</td><td class="num">66</td></tr>
+              <tr><td>First opens</td><td class="num">31</td></tr>
+              <tr><td>Android signups who finished onboarding</td><td class="num">4 of 21</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The goal I wrote down: $10k MRR. Recl is live now on iOS, Android, the web and Chrome.</p>
+
+        <h2>What I learned</h2>
+        <h3>1. Building is not the hard part anymore</h3>
+        <p>
+          With agents, one person shipped four platforms in six months. That also means anyone can.
+          The app alone is not an advantage.
+        </p>
+        <h3>2. A hard paywall needs traffic</h3>
+        <p>
+          Long onboarding plus a hard paywall works for apps with big ad budgets and lots of installs. With 21 signups,
+          17 people left before the end. A big funnel on small traffic just leaks.
+        </p>
+        <h3>3. Promo content dies, interesting content travels</h3>
+        <p>
+          Our best non-promo YouTube Shorts (history and philosophy stories) got 700–1,900 views. The Shorts that promoted the app
+          got 1–56. Give something first, sell later.
+        </p>
+        <h3>4. Without ASO, nobody finds you</h3>
+        <p>
+          On the app stores, if you don't show up for the words people type, you don't exist. I localized the listings for
+          20 languages and did keyword research. I should have started that on day one.
+        </p>
+
+        <h2>What's next</h2>
+        <p>
+          Fix the onboarding leak first, then distribution: an AI UGC content engine posting short videos on Instagram,
+          YouTube Shorts and X, plus a creator referral program. Same as always: ship, measure, fix.
+        </p>
+
+        <div class="post-links">
+          Try Recl: <a href="https://www.recl.app" target="_blank" rel="noopener">recl.app</a> ·
+          <a href="https://play.google.com/store/apps/details?id=app.recl.mobile" target="_blank" rel="noopener">Google Play</a> ·
+          <a href="https://apps.apple.com/app/id6804185109" target="_blank" rel="noopener">App Store</a><br>
+          More: <a href="giftfeels-ai-cartoon-ads.html">I made AI cartoon ads for GiftFeels. Here is every number.</a>
+        </div>
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a rel="prev" href="../blog-about.html"><span class="folio">← Previous post</span>Who am I and how did I get here?</a>
+        <a rel="next" href="giftfeels-ai-cartoon-ads.html"><span class="folio">Next post →</span>I made AI cartoon ads for GiftFeels. Here is every number.</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

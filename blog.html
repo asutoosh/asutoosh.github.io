@@ -1,74 +1,141 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>Blog - Asutosh Pattanayak</title>
-  <meta name="description" content="Notes on systems, automation, distribution, and product experiments.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Writing on products and growth — Asutosh Pattanayak</title>
+  <meta name="description" content="My notes on building Recl, testing ads and growing apps, with the numbers behind each experiment.">
+  <link rel="canonical" href="https://asutoosh.me/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Writing on products and growth — Asutosh Pattanayak">
+  <meta property="og:description" content="My notes on building Recl, testing ads and growing apps, with the numbers behind each experiment.">
+  <meta property="og:url" content="https://asutoosh.me/blog.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Writing on products and growth — Asutosh Pattanayak">
+  <meta name="twitter:description" content="My notes on building Recl, testing ads and growing apps, with the numbers behind each experiment.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
 </head>
 <body>
-  <nav class="bottom-dock" aria-label="Main navigation">
-    <a href="index.html" class="dock-item" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
-    <a href="builds.html" class="dock-item" aria-label="Builds" title="Builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M10 14h4"/></svg></a>
-    <a href="blog.html" class="dock-item" aria-label="Blog" title="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></a>
-    <a href="pnl.html" class="dock-item" aria-label="PnL" title="Trading PnL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></a>
-    <span class="dock-divider"></span>
-    <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-    <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    <button id="themeToggle" class="dock-item" role="switch" aria-checked="false" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-  </nav>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <main>
-    <section class="container hero" data-reveal>
-      <div class="eyebrow">Blog</div>
-      <h1>Lessons from shipping, distribution, and system-level thinking.</h1>
-      <p class="lead">I write about practical experiments, what broke, and what started working once distribution and execution were treated as first-class problems.</p>
-      <p class="muted">You can also read <a class="inline-highlight-link" href="blog/things-i-believe.html">things I believe in</a> — quotes, thoughts, and ideas collected along the way.</p>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="grid grid-2">
-        <article class="card">
-          <div class="project-thumbnail overlay">
-            <img src="assets/whoami.png" alt="Story post visual" loading="lazy">
-          </div>
-          <div class="tag-list"><span class="tag">Published</span><span class="tag">Story</span></div>
-          <h3 style="margin-top: 0.7rem;">Who am I and how did I get here?</h3>
-          <!-- <p>My unfiltered story from low-signal experiments to shipping projects with real usage and revenue outcomes.</p> -->
-          <a href="blog-about.html" class="btn btn-ghost">Read Article</a>
-        </article>
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html" aria-current="page">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <!-- <section class="container" data-reveal>
-      <div class="section-head">
-        <h2>Books + Ideas Behind These Posts</h2>
+    </header>
+    <main id="main" class="edition">
+      <div class="opener">
+        <h1>Blog<span class="stop">.</span></h1>
+        <p class="standfirst">What I built, what broke, how I found customers and what sold. I also keep a page of <a href="blog/things-i-believe.html">things I believe in</a>.</p>
       </div>
-      <div class="grid grid-2">
-        <article class="card book-card">
-          <div class="book-cover" aria-hidden="true"></div>
-          <div class="book-meta">
-            <h4>Rework</h4>
-            <p class="muted">Guides practical writing around execution and business realism.</p>
-          </div>
-        </article>
-        <article class="card book-card">
-          <div class="book-cover" aria-hidden="true"></div>
-          <div class="book-meta">
-            <h4>The Lean Startup</h4>
-            <p class="muted">Shapes the feedback-loop mindset across my experiments.</p>
-          </div>
-        </article>
-      </div>
-    </section> -->
-  </main>
-
+      <ol class="archive" aria-label="All posts">
+        <li><a class="essay" href="blog/fixing-recl-onboarding.html">
+          <img class="thumb" src="assets/recl-onboarding/reco-hello.jpg" width="1024" height="512" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-12-13">Dec 2026</time><h2>I fixed Recl's onboarding. Here's what moved the numbers.</h2><p>Five changes in November, a sloth called Reco, a free first save, and onboarding completion from 39% to 83%.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/everything-ive-built.html">
+          <img class="thumb" src="assets/pg.png" width="1671" height="864" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-12">Dec 2026</time><h2>Everything I’ve built</h2><p>From a YouTube giveaway script to Recl, live on iOS, Android, the web and Chrome.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/side-projects.html">
+          <img class="thumb" src="assets/typing.png" width="413" height="290" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-12">Dec 2026</time><h2>A keyboard, a calling agent and my other side projects</h2><p>What made it to Google Play, what’s in testing and why there’s a love story on the list.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/studio-ad-work.html">
+          <img class="thumb" src="assets/ugc/handbag-unboxing.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-12">Dec 2026</time><h2>Ads, UGC and carousels from the studio</h2><p>The ads, app demos and sites we’ve made at Centrol Matrix.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/onboarding-is-revenue.html">
+          <img class="thumb top" src="assets/onboarding/onb-08.jpg" width="420" height="913" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>Onboarding is where an app makes its money. Here's what Recl's taught me.</h2><p>Where people dropped out of my 28 screens and what happened when I changed the paywall.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/ugc-hook-app-demo.html">
+          <img class="thumb" src="assets/hook-demo/recl-hook-demo-ananya.jpg" width="420" height="746" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>The UGC hook + app demo format, frame by frame</h2><p>A two-second reaction, a real screen recording and what to search for in the store.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/ugc-ads.html">
+          <img class="thumb" src="assets/ugc/park-mic-ugc.webp" width="540" height="960" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>UGC ads with no camera and no creators: what we make, and what worked</h2><p>How we turn product photos into ads, what it costs and which numbers I trust.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/x-replications.html">
+          <img class="thumb" src="assets/x-replications/r04-apps-1.jpg" width="540" height="675" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>I sent my AI agents 20 viral X posts and said: make a Recl version of each</h2><p>We copied the formats that worked on X. The audience didn’t come with them.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/app-carousels.html">
+          <img class="thumb" src="assets/carousels/dumb-ways-01.jpg" width="540" height="675" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>How to market an app with carousels</h2><p>Six formats we used for Recl and GiftFeels, and how one deck becomes five posts.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/tiktok-warmup.html">
+          <img class="thumb" src="assets/tiktok/mia-room-tour.jpg" width="420" height="747" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>How to warm up a new TikTok account before you promote an app</h2><p>Our day-by-day plan for new accounts, including when to stop.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/avika-ai-ugc-preorders.html">
+          <img class="thumb" src="assets/avika/avika-thumb.jpg" width="960" height="478" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>An AI influencer, a jhula that didn't exist, and ₹20k in pre-orders</h2><p>92K views, fewer than 30 pre-orders and why I refunded everyone.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/giftfeels-ai-cartoon-ads.html">
+          <img class="thumb" src="assets/giftfeels/giftfeels-thumb.jpg" width="960" height="568" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>I made AI cartoon ads for GiftFeels. Here is every number.</h2><p>₹1,866 on Meta, 93 Instagram DMs and one Gulf audience that paid back 4x.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/recl-shipped-4-platforms.html">
+          <img class="thumb" src="assets/recl/recl-banner.jpg" width="1024" height="576" alt="" loading="lazy" decoding="async">
+          <div><time datetime="2026-11">Nov 2026</time><h2>I shipped Recl on web, Chrome, Android and iOS.</h2><p>Six months and 818 commits later, I finally looked at the signups.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog-about.html">
+          <img class="thumb" src="assets/whoami.png" width="1024" height="578" alt="" loading="lazy" decoding="async">
+          <div><span class="undated">Undated</span><h2>Who am I and how did I get here?</h2><p>My first internet money, the giveaways and the money I lost trading.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+        <li><a class="essay" href="blog/things-i-believe.html">
+          <img class="thumb" src="assets/keep_going/img_12.jpeg" width="1109" height="1102" alt="" loading="lazy" decoding="async">
+          <div><span class="undated">Undated</span><h2>Things I believe in</h2><p>Quotes and ideas I’ve collected from books, conversations and the internet.</p></div>
+          <svg class="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+        </a></li>
+      </ol>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

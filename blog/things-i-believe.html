@@ -1,414 +1,177 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>Things I Believe In — Asutosh</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Things I Believe In — Asutosh Pattanayak</title>
   <meta name="description" content="A collection of quotes, thoughts, and beliefs that shape how I think and build.">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Things I Believe In — Asutosh">
-  <meta property="og:description" content="A collection of quotes, thoughts, and beliefs that shape how I think and build.">
+  <link rel="canonical" href="https://asutoosh.me/blog/things-i-believe.html">
   <meta property="og:type" content="article">
+  <meta property="og:title" content="Things I Believe In — Asutosh Pattanayak">
+  <meta property="og:description" content="A collection of quotes, thoughts, and beliefs that shape how I think and build.">
   <meta property="og:url" content="https://asutoosh.me/blog/things-i-believe.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@asutoosh">
-
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 x=%22.1em%22 font-size=%2290%22>🚀</text></svg>">
-
-  <!-- Fonts -->
+  <meta name="twitter:title" content="Things I Believe In — Asutosh Pattanayak">
+  <meta name="twitter:description" content="A collection of quotes, thoughts, and beliefs that shape how I think and build.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
-  <style>
-    .quotes-content {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 4rem 2rem 2rem;
-    }
-
-    .quotes-content h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 0.5rem;
-      line-height: 1.2;
-    }
-
-    .quotes-intro {
-      font-size: 1.15rem;
-      color: var(--muted);
-      margin-bottom: 3rem;
-      line-height: 1.7;
-    }
-
-    .quotes-list {
-      list-style: none;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .quotes-list li {
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: var(--text);
-      position: relative;
-      padding-left: 1.5rem;
-    }
-
-    .quotes-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1.3rem;
-      line-height: 1.75;
-    }
-
-    .quotes-list li:first-child {
-      padding-top: 0;
-    }
-
-    .quotes-list li:last-child {
-      border-bottom: none;
-    }
-
-    .quote-photo {
-      padding-left: 0 !important;
-      border-bottom: 1px solid var(--border);
-    }
-    .quote-photo::before { content: none !important; }
-    .quote-photo img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      background: var(--surface-soft);
-      cursor: zoom-in;
-    }
-
-    .quote-attribution {
-      display: block;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-style: italic;
-      margin-top: 0.25rem;
-    }
-
-    .quote-sanskrit {
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 0.5rem;
-      display: block;
-      line-height: 1.6;
-    }
-
-    .collecting-line {
-      margin-top: 3rem;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 1.1rem;
-      font-style: italic;
-    }
-
-    .keep-going-gallery {
-      margin: 3rem 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .keep-going-gallery img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      border-radius: 0.55rem;
-      background: var(--surface-soft);
-      cursor: zoom-in;
-    }
-
-    .image-lightbox {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: rgba(3, 7, 18, 0.84);
-      backdrop-filter: blur(8px);
-      z-index: 1000;
-    }
-
-    .image-lightbox.is-open {
-      display: flex;
-    }
-
-    .image-lightbox-dialog {
-      position: relative;
-      width: min(92vw, 980px);
-      max-height: 90vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .image-lightbox img {
-      max-width: 100%;
-      max-height: 90vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      background: var(--surface-soft);
-    }
-
-    .image-lightbox-close {
-      position: absolute;
-      top: -0.85rem;
-      right: -0.85rem;
-      width: 2.4rem;
-      height: 2.4rem;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
-      font-size: 1.25rem;
-      line-height: 1;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .image-lightbox-close:hover,
-    .image-lightbox-close:focus-visible {
-      background: rgba(30, 41, 59, 0.96);
-    }
-
-    @media (max-width: 540px) {
-      .keep-going-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .image-lightbox {
-        padding: 0.8rem;
-      }
-
-      .image-lightbox-dialog {
-        width: 100%;
-      }
-
-      .image-lightbox-close {
-        top: 0.5rem;
-        right: 0.5rem;
-      }
-    }
-  </style>
 </head>
 <body>
-  <!-- BOTTOM DOCK NAV -->
-  <nav class="bottom-dock" aria-label="Main navigation">
-    <a href="../index.html" class="dock-item" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
-    <a href="../builds.html" class="dock-item" aria-label="Builds" title="Builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M10 14h4"/></svg></a>
-    <a href="../blog.html" class="dock-item" aria-label="Blog" title="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></a>
-    <a href="../pnl.html" class="dock-item" aria-label="PnL" title="Trading PnL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></a>
-    <span class="dock-divider"></span>
-    <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-    <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    <button id="themeToggle" class="dock-item" role="switch" aria-checked="false" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-  </nav>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <main id="main">
-    <article class="quotes-content">
-      <p class="muted" style="margin-bottom: 0.5rem;"><a href="../blog.html" style="color: var(--accent);">← Back to Blog</a></p>
-      <h1>Things I Believe In</h1>
-      <p class="quotes-intro">
-        Quotes, thoughts, and ideas I've collected along the way — from the internet, books, conversations, and late-night overthinking.
-      </p>
-
-      <ul class="quotes-list">
-        <li>Believing in yourself is another way of returning the middle finger to the society.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_13.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Act like you can't afford the Bread until they find out the bakery in their backyard owned by you.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_2.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Only that anger is bad followed by repentance. Ram's anger on a person like Ravana is always auspicious.</li>
-
-        <li>Prioritizing yourself doesn't define your selfishness.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_8.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Study mathematics to understand physics. Physics to chemistry. Chemistry to biology. Biology to psychology. Psychology to economics. Economics… and philosophy to be free.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_11.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Biggest irony of school days — the loudest words shouted were: "Please be quiet."</li>
-
-        <li>When you are saying yes to others, make sure you are not saying no to yourself.
-          <span class="quote-attribution">— Paulo Coelho</span>
-        </li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_4.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>If you have failed to prepare, then be prepared for the failure.</li>
-
-        <li>First deserve, then desire. Or — you get served what you truly deserve.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_6.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>If you find a woman who gives you both a best friend and a wife, never let her go.</li>
-
-        <li>People always tell introverts to be more talkative and leave their comfort zones. Yet no one tells extroverts to shut up to make the zone comfortable.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_1.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Being simple is the hardest.</li>
-
-        <li>Biggest communication problem — we don't listen to understand. We listen to reply.</li>
-
-        <li>Khamoshi bhi rakhti hain apni bhi ek zubaan, khamoshi ko chupke se sab kah jaane do!</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_9.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Before you argue with someone, ask yourself: "Is this person mentally mature enough to grasp the concept of a different perspective?" If not, there is no point to argue.</li>
-
-        <li>This place makes me wonder which would be worse — to live as a monster, or to die as a good man.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_15.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Don't cry because it's over, smile because it happened.
-          <span class="quote-attribution">— Dr. Seuss</span>
-        </li>
-
-        <li>Half of being smart is knowing what you're dumb about.
-          <span class="quote-attribution">— Solomon Short</span>
-        </li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_10.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>He is not rich who can ride a Ferrari, but a person who can afford it.
-          <span class="quote-attribution">— The Psychology of Money</span>
-        </li>
-
-        <li>A sucker and a fool born in every second.
-          <span class="quote-attribution">— P.T. Barnum</span>
-        </li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_3.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>तत्कर्म यन्न बंधाय सा विद्या या विमुक्तये। आयासायापरम् कर्म विद्यान्या शिल्पनैपुणम्।
-          <span class="quote-sanskrit">From Shri Vishnu Purana — That alone is action which does not bind, that alone is knowledge which liberates. All other actions are merely labor, and all other knowledge is merely craftsmanship.</span>
-        </li>
-
-        <li>The Vermillion Effect.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_12.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>You are crazy until you become successful — then you become a genius.</li>
-
-        <li>If you can't stop thinking about it, then it matters.</li>
-
-        <li>Ludwig Wittgenstein — greatest philosopher.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_16.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Hard work puts you where good luck can find you.</li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_5.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Use absence to increase respect and honor.</li>
-
-        <li>If you call Krishna and hear nothing — then remember, teachers are silent during exams.</li>
-
-        <li>Ahimsa paramo dharma, dharma himsa tathaiva cha.</li>
-
-        <li>It is always with the best intentions that the worst work is done.
-          <span class="quote-attribution">— Oscar Wilde</span>
-        </li>
-        <li class="quote-photo"><img src="../assets/keep_going/img_7.jpeg" alt="Keep going visual" loading="lazy"></li>
-
-        <li>Most of the evils in this world are done by people with good intentions.
-          <span class="quote-attribution">— T.S. Eliot</span>
-        </li>
-
-        <li>Just find 2 terms from others' stories or success — like determination, discipline, hardwork. Then follow these 2 words strongly in your daily routine straight for 90 days. After those 90 days, find another 2 and add them for 90 more days. You will have all the cardinal endowments in your life.
-          <span class="quote-attribution">— Asu_thoughts</span>
-        </li>
-      </ul>
-
-      <div class="collecting-line">
-        collecting on the way…
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
       </div>
-    </article>
-  </main>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>Things I believe in</h1>
+          <p class="post-meta"><span class="undated">Undated</span> · 3 min read</p>
+        </header>
 
-  <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
-    <div class="image-lightbox-dialog">
-      <button class="image-lightbox-close" id="imageLightboxClose" aria-label="Close image viewer">×</button>
-      <img id="imageLightboxImg" alt="">
-    </div>
-  </div>
+        <p class="post-intro">
+          Quotes, thoughts, and ideas I've collected along the way — from the internet, books, conversations, and late-night overthinking.
+        </p>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <p class="muted">© <span id="year"></span> Asutosh Pattanayak. Built with HTML, CSS, and vibes.</p>
-        <div class="footer-socials">
-          <a href="https://x.com/asutoosh" target="_blank" rel="noopener" aria-label="X">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="https://github.com/asutoosh" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/asutosh-pattanayak/" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
+        <ul class="quotes-list">
+          <li>Believing in yourself is another way of returning the middle finger to the society.</li>
+          <li class="quote-photo"><img width="474" height="617" src="../assets/keep_going/img_13.jpeg" alt="A cat at the table, all in" loading="lazy"></li>
+
+          <li>Act like you can't afford the Bread until they find out the bakery in their backyard owned by you.</li>
+          <li class="quote-photo"><img width="638" height="611" src="../assets/keep_going/img_2.jpeg" alt="A cat leaning out into the wind" loading="lazy"></li>
+
+          <li>Only that anger is bad followed by repentance. Ram's anger on a person like Ravana is always auspicious.</li>
+
+          <li>Prioritizing yourself doesn't define your selfishness.</li>
+          <li class="quote-photo"><img width="281" height="292" src="../assets/keep_going/img_8.jpeg" alt="A cat reaching into a fridge" loading="lazy"></li>
+
+          <li>Study mathematics to understand physics. Physics to chemistry. Chemistry to biology. Biology to psychology. Psychology to economics. Economics… and philosophy to be free.</li>
+          <li class="quote-photo"><img width="1289" height="1568" src="../assets/keep_going/img_11.jpeg" alt="Two people embracing" loading="lazy"></li>
+
+          <li>Biggest irony of school days — the loudest words shouted were: "Please be quiet."</li>
+
+          <li>When you are saying yes to others, make sure you are not saying no to yourself.
+            <span class="quote-attribution">— Paulo Coelho</span>
+          </li>
+          <li class="quote-photo"><img width="1169" height="1399" src="../assets/keep_going/img_4.jpeg" alt="A crocodile dunking a basketball" loading="lazy"></li>
+
+          <li>If you have failed to prepare, then be prepared for the failure.</li>
+
+          <li>First deserve, then desire. Or — you get served what you truly deserve.</li>
+          <li class="quote-photo"><img width="959" height="675" src="../assets/keep_going/img_6.jpeg" alt="A syringe marked Hope" loading="lazy"></li>
+
+          <li>If you find a woman who gives you both a best friend and a wife, never let her go.</li>
+
+          <li>People always tell introverts to be more talkative and leave their comfort zones. Yet no one tells extroverts to shut up to make the zone comfortable.</li>
+          <li class="quote-photo"><img width="572" height="536" src="../assets/keep_going/img_1.jpeg" alt="A frog holding a sword" loading="lazy"></li>
+
+          <li>Being simple is the hardest.</li>
+
+          <li>Biggest communication problem — we don't listen to understand. We listen to reply.</li>
+
+          <li>Khamoshi bhi rakhti hain apni bhi ek zubaan, khamoshi ko chupke se sab kah jaane do!</li>
+          <li class="quote-photo"><img width="1100" height="1383" src="../assets/keep_going/img_9.jpeg" alt="A small traveller learning to proceed without certainty" loading="lazy"></li>
+
+          <li>Before you argue with someone, ask yourself: "Is this person mentally mature enough to grasp the concept of a different perspective?" If not, there is no point to argue.</li>
+
+          <li>This place makes me wonder which would be worse — to live as a monster, or to die as a good man.</li>
+          <li class="quote-photo"><img width="640" height="432" src="../assets/keep_going/img_15.jpeg" alt="An alligator in sunglasses at the wheel" loading="lazy"></li>
+
+          <li>Don't cry because it's over, smile because it happened.
+            <span class="quote-attribution">— Dr. Seuss</span>
+          </li>
+
+          <li>Half of being smart is knowing what you're dumb about.
+            <span class="quote-attribution">— Solomon Short</span>
+          </li>
+          <li class="quote-photo"><img width="946" height="1557" src="../assets/keep_going/img_10.jpeg" alt="An illustrated magician with an infinity symbol" loading="lazy"></li>
+
+          <li>He is not rich who can ride a Ferrari, but a person who can afford it.
+            <span class="quote-attribution">— The Psychology of Money</span>
+          </li>
+
+          <li>A sucker and a fool born in every second.
+            <span class="quote-attribution">— P.T. Barnum</span>
+          </li>
+          <li class="quote-photo"><img width="900" height="1200" src="../assets/keep_going/img_3.jpeg" alt="A question about being 30 failures away from your goal" loading="lazy"></li>
+
+          <li>तत्कर्म यन्न बंधाय सा विद्या या विमुक्तये। आयासायापरम् कर्म विद्यान्या शिल्पनैपुणम्।
+            <span class="quote-sanskrit">From Shri Vishnu Purana — That alone is action which does not bind, that alone is knowledge which liberates. All other actions are merely labor, and all other knowledge is merely craftsmanship.</span>
+          </li>
+
+          <li>The Vermillion Effect.</li>
+          <li class="quote-photo"><img width="1109" height="1102" src="../assets/keep_going/img_12.jpeg" alt="A dog and a seedling, a reminder to give things time" loading="lazy"></li>
+
+          <li>You are crazy until you become successful — then you become a genius.</li>
+
+          <li>If you can't stop thinking about it, then it matters.</li>
+
+          <li>Ludwig Wittgenstein — greatest philosopher.</li>
+          <li class="quote-photo"><img width="959" height="803" src="../assets/keep_going/img_16.jpeg" alt="A lone figure walking under a streaked sky" loading="lazy"></li>
+
+          <li>Hard work puts you where good luck can find you.</li>
+          <li class="quote-photo"><img width="1354" height="1692" src="../assets/keep_going/img_5.jpeg" alt="A figure wondering what happens if they keep going" loading="lazy"></li>
+
+          <li>Use absence to increase respect and honor.</li>
+
+          <li>If you call Krishna and hear nothing — then remember, teachers are silent during exams.</li>
+
+          <li>Ahimsa paramo dharma, dharma himsa tathaiva cha.</li>
+
+          <li>It is always with the best intentions that the worst work is done.
+            <span class="quote-attribution">— Oscar Wilde</span>
+          </li>
+          <li class="quote-photo"><img width="1125" height="1107" src="../assets/keep_going/img_7.jpeg" alt="A monkey and a reminder to have the courage to climb" loading="lazy"></li>
+
+          <li>Most of the evils in this world are done by people with good intentions.
+            <span class="quote-attribution">— T.S. Eliot</span>
+          </li>
+
+          <li>Just find 2 terms from others' stories or success — like determination, discipline, hardwork. Then follow these 2 words strongly in your daily routine straight for 90 days. After those 90 days, find another 2 and add them for 90 more days. You will have all the cardinal endowments in your life.
+            <span class="quote-attribution">— Asu_thoughts</span>
+          </li>
+        </ul>
+
+        <div class="collecting-line">
+          collecting on the way…
         </div>
-      </div>
-    </div>
-  </footer>
-
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a href="../blog.html"><span class="folio">← Blog</span>All posts</a>
+        <a rel="next" href="../blog-about.html"><span class="folio">Next post →</span>Who am I and how did I get here?</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
   <script src="../script.js"></script>
-  <script>
-    (function initImageLightbox() {
-      const lightbox = document.getElementById('imageLightbox');
-      const lightboxImg = document.getElementById('imageLightboxImg');
-      const closeBtn = document.getElementById('imageLightboxClose');
-      const clickableImages = document.querySelectorAll('.quote-photo img, .keep-going-gallery img');
-      if (!lightbox || !lightboxImg || !closeBtn || !clickableImages.length) return;
-
-      function closeLightbox() {
-        lightbox.classList.remove('is-open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        lightboxImg.removeAttribute('src');
-        lightboxImg.alt = '';
-        document.body.style.overflow = '';
-      }
-
-      clickableImages.forEach((img) => {
-        img.addEventListener('click', () => {
-          lightboxImg.src = img.currentSrc || img.src;
-          lightboxImg.alt = img.alt || 'Expanded image';
-          lightbox.classList.add('is-open');
-          lightbox.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-        });
-      });
-
-      closeBtn.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox) closeLightbox();
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && lightbox.classList.contains('is-open')) {
-          closeLightbox();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>

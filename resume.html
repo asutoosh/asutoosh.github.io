@@ -1,11 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asutosh Pattanayak - Resume</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Automation and product experience — Asutosh Pattanayak</title>
+  <meta name="description" content="A print version of my experience building automation tools, voice agents and products.">
+  <link rel="canonical" href="https://asutoosh.me/resume.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Automation and product experience — Asutosh Pattanayak">
+  <meta property="og:description" content="A print version of my experience building automation tools, voice agents and products.">
+  <meta property="og:url" content="https://asutoosh.me/resume.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Automation and product experience — Asutosh Pattanayak">
+  <meta name="twitter:description" content="A print version of my experience building automation tools, voice agents and products.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="robots" content="noindex">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    :root {
+    .page {
       --page-width: 210mm;
       --page-height: 297mm;
       --margin: 13mm;
@@ -16,11 +38,9 @@
       --bg: #e9ecef;
     }
 
-    * {
-      box-sizing: border-box;
-    }
 
-    html, body {
+
+    .page {
       margin: 0;
       padding: 0;
       background: var(--bg);
@@ -30,52 +50,8 @@
       text-rendering: optimizeLegibility;
     }
 
-    body {
+    .page {
       padding: 18px 0;
-    }
-
-    .top-actions {
-      width: min(var(--page-width), calc(100vw - 24px));
-      max-width: 100%;
-      margin: 0 auto 10px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .home-btn,
-    .version-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.58rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid rgba(17, 17, 17, 0.14);
-      background: rgba(255, 255, 255, 0.72);
-      color: #111;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      backdrop-filter: blur(10px) saturate(120%);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    .home-btn:hover,
-    .version-btn:hover {
-      background: rgba(255, 255, 255, 0.9);
-    }
-
-    .version-btn.is-active {
-      background: #111;
-      color: #fff;
-      border-color: #111;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
     }
 
     .page {
@@ -85,7 +61,6 @@
       margin: 0 auto;
       background: #fff;
       padding: var(--margin);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
       position: relative;
       overflow: hidden;
     }
@@ -285,7 +260,7 @@
       bottom: 10mm;
       right: var(--margin);
       font-size: 8pt;
-      color: #777;
+      color: #666;
     }
     .contact {
       display: flex;
@@ -325,17 +300,14 @@
     }
 
     @media print {
-      html, body {
+      .page {
         background: #fff;
       }
 
-      body {
+      .page {
         padding: 0;
       }
 
-      .top-actions {
-        display: none;
-      }
 
       .page {
         width: 210mm;
@@ -355,14 +327,10 @@
     }
 
     @media screen and (max-width: 900px) {
-      body {
+      .page {
         padding: 12px 0;
       }
 
-      .top-actions {
-        width: calc(100vw - 24px);
-        margin-bottom: 8px;
-      }
 
       .page {
         width: min(210mm, calc(100vw - 24px));
@@ -386,14 +354,10 @@
     }
 
     @media screen and (max-width: 720px) {
-      body {
+      .page {
         padding: 8px 0;
       }
 
-      .top-actions {
-        width: calc(100vw - 16px);
-        margin-bottom: 6px;
-      }
 
       .page {
         width: calc(100vw - 16px);
@@ -467,17 +431,8 @@
         box-shadow: 0 6px 18px rgba(0,0,0,0.1);
       }
 
-      .top-actions {
-        width: calc(100vw - 12px);
-      }
 
-      .home-btn {
-        width: 100%;
-      }
 
-      .version-btn {
-        flex: 1 1 0;
-      }
 
       .name {
         font-size: 23px;
@@ -507,19 +462,45 @@
         padding: 2px 6px;
       }
     }
+  
+    .page { max-width:100%; color-scheme:light; overflow-wrap:anywhere; }
+    .page * { min-width:0; }
+    @media (max-width: 36rem) {
+      .page { padding:1rem; }
+      .page .header, .page .top { display:block; }
+    }
+    @media print {
+      .site-header, .divider, .skip-link { display:none; }
+      .frame { width:100%; border:0; }
+    }
   </style>
 </head>
 <body>
-  <div class="top-actions">
-    <div class="action-row">
-      <a class="home-btn" href="index.html">Back Home</a>
-    </div>
-    <div class="action-row">
-      <a class="version-btn is-active" href="resume.html">V1</a>
-      <a class="version-btn" href="previewresume.html">V2</a>
-    </div>
-  </div>
-  <div class="page">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+    <div class="page">
     <div class="top">
       <div>
         <h1 class="name">Asutosh Pattanayak</h1>
@@ -529,14 +510,14 @@
           Generated $3000+ through freelancing and delivered real-world automation projects with measurable impact.
         </p>
         <!-- Font Awesome CDN (add inside <head> if not added) -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 
         <div class="contact">
 
           <div class="contact-item">
             <i class="fas fa-envelope"></i>
-            <a href="mailto:asutoshpattanayak806@gmail.com">
-              asutoshpattanayak806@gmail.com
+            <a href="mailto:asutooosh@gmail.com">
+              asutooosh@gmail.com
             </a>
           </div>
 
@@ -573,7 +554,7 @@
 
       <div class="photo-wrap">
         <div class="photo">
-          <img src="assets/profilepic.png" alt="Profile Photo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;fallback&quot;>AP</div>';" />
+          <img loading="lazy" width="200" height="200" src="assets/profilepic.png" alt="Profile Photo" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;fallback&quot;>AP</div>';" />
         </div>
       </div>
     </div>
@@ -753,5 +734,9 @@
 
     
   </div>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>

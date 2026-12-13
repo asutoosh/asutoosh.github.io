@@ -1,227 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark light">
-  <title>Builds - Asutosh Pattanayak</title>
-  <meta name="description" content="The full story behind everything I've built — from internet hacks to SaaS attempts to real revenue.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Build archive moved — Asutosh Pattanayak</title>
+  <meta name="description" content="The timeline of my projects now lives in the blog under Everything I’ve built.">
+  <link rel="canonical" href="https://asutoosh.me/blog/everything-ive-built.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build archive moved — Asutosh Pattanayak">
+  <meta property="og:description" content="The timeline of my projects now lives in the blog under Everything I’ve built.">
+  <meta property="og:url" content="https://asutoosh.me/blog/everything-ive-built.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Build archive moved — Asutosh Pattanayak">
+  <meta name="twitter:description" content="The timeline of my projects now lives in the blog under Everything I’ve built.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta http-equiv="refresh" content="0; url=blog/everything-ive-built.html">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .page-top-actions {
-      width: min(100% - 2rem, var(--max));
-      margin: 1rem auto 0;
-    }
-
-    .builds-back-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.58rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid color-mix(in oklab, var(--border) 72%, rgba(255, 255, 255, 0.24));
-      background: color-mix(in oklab, var(--surface) 68%, transparent);
-      color: var(--text);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      backdrop-filter: blur(10px) saturate(120%);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-    }
-
-    .builds-back-btn:hover,
-    .builds-back-btn:focus-visible {
-      background: color-mix(in oklab, var(--surface-soft) 78%, transparent);
-      border-color: color-mix(in oklab, var(--accent) 30%, var(--border));
-    }
-
-    @media (max-width: 680px) {
-      .page-top-actions {
-        width: min(100% - 1rem, var(--max));
-        margin-top: 0.75rem;
-      }
-
-      .builds-back-btn {
-        width: 100%;
-      }
-
-      .hero {
-        padding-top: var(--space-5);
-        gap: var(--space-3);
-      }
-
-      .hero .lead {
-        font-size: var(--text-sm);
-      }
-
-      .story-chapter {
-        padding-bottom: var(--space-5);
-      }
-
-      .story-chapter h3 {
-        font-size: 0.95rem;
-      }
-
-      .story-chapter p {
-        font-size: 0.82rem;
-      }
-
-      .story-outcome {
-        font-size: 0.76rem;
-      }
-    }
-
-  </style>
 </head>
 <body>
-  <nav class="bottom-dock" aria-label="Main navigation">
-    <a href="index.html" class="dock-item" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
-    <a href="builds.html" class="dock-item" aria-label="Builds" title="Builds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M10 14h4"/></svg></a>
-    <a href="blog.html" class="dock-item" aria-label="Blog" title="Blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></a>
-    <a href="pnl.html" class="dock-item" aria-label="PnL" title="Trading PnL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></a>
-    <span class="dock-divider"></span>
-    <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-    <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    <button id="themeToggle" class="dock-item" role="switch" aria-checked="false" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-  </nav>
-
-  <main>
-    <div class="page-top-actions">
-      <a href="index.html" class="builds-back-btn">Back Home</a>
-    </div>
-
-    <section class="container hero" data-reveal>
-      <h1>how i got here</h1>
-      <p class="lead">Not a résumé. Just the real sequence — what I hacked, what I built, what failed, and what started making money.</p>
-    </section>
-
-    <section class="container">
-      <div class="story">
-
-        <div class="story-chapter is-visible" data-reveal>
-          <span class="story-label hack">Hack</span>
-          <h3>YouTube giveaway mechanics</h3>
-          <p>Some IPL fantasy creators reward the first commenter on new videos and announce it in their Telegram groups beforehand. I noticed the same accounts winning repeatedly, so I reverse-engineered the system.</p>
-          <p>It was purely a speed problem. I learned basic Python and built a script using the YouTube API to detect uploads and comment instantly.</p>
-          <div class="story-outcome">
-            <strong>Result:</strong> Over three IPL seasons, I consistently placed among the first commenters. Won earbuds, smartwatches, a smartphone, and a few hundred dollars total.
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label hack">Hack</span>
-          <h3>Being the middleman</h3>
-          <p>I noticed creators wanted visibility, and some niche websites already had the right audience. Instead of building something new, I just connected both sides.</p>
-          <p>I partnered with <strong>Hadzy.com</strong> and helped a creator promote through it. By coordinating both sides, I generated around <strong>$500 in commissions</strong> over two months.</p>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label failed">Failed</span>
-          <h3>upcmts.com — first SaaS attempt</h3>
-          <p>I wanted to turn the commenting hack into a product. Built a WordPress-based site called <strong>upcmts.com</strong> where I offered a "first comment service" on YouTube giveaways. The idea was simple: speed wins rewards.</p>
-          <p>The domain expired (Nov 2025). It failed mainly because I didn't understand distribution at that time.</p>
-          <div class="story-outcome">
-            <strong>Lesson:</strong> Distribution matters more than just building. A useful product still fails without a channel.
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label revenue">Revenue</span>
-          <h3>PG websites — real clients, real impact</h3>
-          <p>Built <a href="https://kangaroohousing.in/" target="_blank" rel="noopener" class="story-link">kangaroohousing.in</a> for a PG owner in Delhi. Helped him get ~10–12 new clients per month. In return, he reduced my rent slightly — not a startup exit, but still ROI.</p>
-          <p>Then built <strong>swamivivekanandpg.com</strong> for the same owner's second property. Less impact, but continued learning.</p>
-          <img src="assets/pg.png" alt="PG website screenshot" class="story-img" loading="lazy">
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label revenue">Revenue</span>
-          <h3>NGO website</h3>
-          <p>Built a website for a Delhi-based NGO. Can't disclose details publicly, but it was real client work with real delivery.</p>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label revenue">Revenue</span>
-          <h3>Freya Trades — UK trading client</h3>
-          <p>Built <a href="https://freyatrades.page/" target="_blank" rel="noopener" class="story-link">freyatrades.page</a> as the main landing page, then built <a href="https://live.freyatrades.page/" target="_blank" rel="noopener" class="story-link">live.freyatrades.page</a> as a gated demo system with IP and browser fingerprint restrictions. Signals show for 3 minutes, then prompt to join premium on Telegram or Whop.</p>
-          <img src="assets/freyalive.png" alt="Freyatrades live demo" class="story-img" loading="lazy">
-          <div class="story-outcome">
-            <strong>Result:</strong> 50+ sales generated and around <strong>$5K revenue</strong> from the funnel.
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label product">Product</span>
-          <h3>dashboard.asutoosh.me — my own product</h3>
-          <p>After working with trading clients, I realized even simple products can generate serious revenue if positioned correctly. So I built <a href="https://dashboard.asutoosh.me/" target="_blank" rel="noopener" class="story-link">dashboard.asutoosh.me</a> — a 24/7 automated trading signal dashboard.</p>
-          <p>Works across forex and crypto. ~40% win rate with 1:5 risk-reward. Built a small community of <strong>40+ traders</strong> using it daily.</p>
-          <img src="assets/dashboard.png" alt="Trading dashboard" class="story-img" loading="lazy">
-          <div class="story-outcome">
-            <strong>Result:</strong> Generated <strong>$5K+ revenue</strong>. Planning to monetize it properly.
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label product">Product</span>
-          <h3>Typing Smart — Android keyboard app</h3>
-          <p>As someone who struggled with English, I built a keyboard that rewrites sentences, translates automatically, and acts as a GPT wrapper. Published internally on Play Store under <strong>Jlnx Studios</strong> (closed testing phase).</p>
-          <div class="story-shot-grid" aria-label="Typing Smart app screenshots">
-            <img src="assets/app/1. app_permission.png" alt="Typing Smart app permission screen" class="story-shot" loading="lazy">
-            <img src="assets/app/2.interface.png" alt="Typing Smart interface screen" class="story-shot" loading="lazy">
-            <img src="assets/app/3. icon.png" alt="Typing Smart app icon and preview" class="story-shot" loading="lazy">
-            <img src="assets/app/4. ui.png" alt="Typing Smart UI screen" class="story-shot" loading="lazy">
-          </div>
-          <div class="story-outcome">
-            <strong>Status:</strong> Internal testing. Built to learn Android ecosystem, not just to chase revenue. <a href="https://play.google.com/apps/testing/com.smartai.keyboard.v2" target="_blank" rel="noopener" class="story-link">Play Store (testing)</a>
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label product">Product</span>
-          <h3>PG Manager — CRM app for PG owners</h3>
-          <p>CRM app for PG owners to manage tenants, payments, and occupancy tracking in one place. Also published under <strong>Jlnx Studios</strong> on Play Store.</p>
-          <div class="story-shot-grid" aria-label="PG Manager CRM screenshots">
-            <img src="assets/crm/1. open.png" alt="PG Manager CRM open screen" class="story-shot" loading="lazy">
-            <img src="assets/crm/2. ui.png" alt="PG Manager CRM UI screen" class="story-shot" loading="lazy">
-            <img src="assets/crm/3. reportsimage.png" alt="PG Manager CRM reports screen" class="story-shot" loading="lazy">
-            <img src="assets/crm/monetize.png" alt="PG Manager CRM monetization screen" class="story-shot" loading="lazy">
-          </div>
-          <div class="story-outcome">
-            <strong>Status:</strong> Beta testing. <a href="https://play.google.com/apps/testing/com.pgmanager.crm" target="_blank" rel="noopener" class="story-link">Play Store (testing)</a>
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label scale">Scale</span>
-          <h3>Dupgs.com — the big bet</h3>
-          <p>Right now, the most important thing I'm building is <a href="https://dupgs.com/" target="_blank" rel="noopener" class="story-link">Dupgs</a>. A platform connecting PG owners in Delhi with students coming to the city for college.</p>
-          <p>Every year, around 1.3 million students appear for CUET, and roughly 70,000 move to Delhi. Most of them struggle to find PG accommodation near their colleges. I mapped <strong>90+ Delhi University colleges</strong> and built a system that connects them with PGs within a 300-meter radius.</p>
-          <div class="story-outcome">
-            <strong>Current focus:</strong> Supply onboarding via calling agent + WhatsApp automation. Co-founder working on the app side. Content + SEO to capture demand. Targeting <strong>$400K/year</strong> business.
-          </div>
-        </div>
-
-        <div class="story-chapter" data-reveal>
-          <span class="story-label pipeline">Pipeline</span>
-          <h3>What I'm building right now</h3>
-          <p>Multiple tools in parallel. Yes, slightly chaotic — but I prioritize shipping.</p>
-          <div class="tag-list" style="margin-top: 0.5rem;">
-            <span class="tag">Auto blog poster</span>
-            <span class="tag">Image enhancer API</span>
-            <span class="tag">UGC ad generator</span>
-            <span class="tag">Whisper transcription</span>
-            <span class="tag">Conscious Recall</span>
-            <span class="tag">X bookmark manager</span>
-          </div>
-        </div>
-
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
       </div>
-    </section>
-  </main>
-
+    </header>
+    <main id="main" class="edition">
+      <div class="opener"><h1>The build archive has moved</h1><p class="standfirst"><a href="blog/everything-ive-built.html">Read Everything I’ve built</a></p></div>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

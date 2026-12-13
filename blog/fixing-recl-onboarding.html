@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>I fixed Recl's onboarding. Here's what moved the numbers — Asutosh Pattanayak</title>
+  <meta name="description" content="What was broken in Recl's onboarding, the five changes I made in November, Reco the sloth, a free first save, and the before and after numbers.">
+  <link rel="canonical" href="https://asutoosh.me/blog/fixing-recl-onboarding.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="I fixed Recl's onboarding. Here's what moved the numbers">
+  <meta property="og:description" content="What was broken in Recl's onboarding, the five changes I made in November, Reco the sloth, a free first save, and the before and after numbers.">
+  <meta property="og:url" content="https://asutoosh.me/blog/fixing-recl-onboarding.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/recl-onboarding/reco-hello.jpg">
+  <meta property="og:image:alt" content="Reco, Recl's sloth mascot, waving">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="I fixed Recl's onboarding. Here's what moved the numbers">
+  <meta name="twitter:description" content="What was broken in Recl's onboarding, the five changes I made in November, Reco the sloth, a free first save, and the before and after numbers.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/recl-onboarding/reco-hello.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>I fixed Recl's onboarding. Here's what moved the numbers.</h1>
+          <p class="post-meta"><time datetime="2026-12-13">Dec 2026</time> · 6 min read · Onboarding, paywalls, Recl</p>
+        </header>
+
+        <p class="post-intro">
+          Last month I wrote that <a href="onboarding-is-revenue.html">onboarding is where an app makes its money</a>, and promised to post what happened next.
+          This is that post: what was broken, the five things I changed in November, and the numbers before and after.
+        </p>
+
+        <figure>
+          <img width="1024" height="512" src="../assets/recl-onboarding/reco-hello.jpg" alt="Reco, a cartoon sloth in a red hoodie and headband, waving" loading="lazy" decoding="async">
+          <figcaption>Meet Reco. It now walks every new user through Recl.</figcaption>
+        </figure>
+
+        <h2>What was broken</h2>
+        <p>
+          From 28 Oct to 11 Nov, Android ran a hard paywall: no Skip, no free saves. 22 people signed up. 11 reached the plans screen at the end,
+          and only 1 got past it. The other 21 never got past onboarding, so they never saved a single thing.
+        </p>
+        <p>
+          There was a bug on top of that. When I switched the paywall off, new users got stuck on the plans screen. I fixed it on 4 Nov.
+        </p>
+        <p>
+          And the demo was only a demo. You watched Recl summarise a video inside onboarding, then landed in an empty library.
+          The best moment in the flow didn't belong to you.
+        </p>
+
+        <figure>
+          <img width="1188" height="546" src="../assets/recl-onboarding/old-onboarding-screens.jpg" alt="Four screens from the old Android onboarding: welcome, 'What should RECL help you do first?', 'Where did you hear about RECL?' and a date-of-birth picker" loading="lazy" decoding="async">
+          <figcaption>The old flow on Android in September. Lots of questions before you ever saved anything.</figcaption>
+        </figure>
+
+        <h2>What I changed, in order</h2>
+
+        <h3>4 Nov: lead with the first save</h3>
+        <p>
+          "Get started" now opens with one task: save one link. An empty library has a paste box right at the top, and on iPhone
+          a chip offers the link you just copied. If you skipped notifications earlier, Recl now asks once more right after your first save, when there's a reason to say yes.
+        </p>
+
+        <h3>11 Nov: let people skip the paywall on Android</h3>
+        <p>
+          Android got what iOS already had: a Skip button and a free tier with 3 saves. This was a switch on the server, so it went live the same day with no app update.
+        </p>
+
+        <h3>26 Nov: a new flow, Android first</h3>
+        <p>
+          The paywall moved to before sign-in. I cut the username, country and rating steps, and added a "Choose your look" step for light or dark,
+          plus a referral step that gives 3 extra saves. The demo now uses the app's real detail page instead of a mock-up.
+          Your answers stay on the phone until you sign in.
+        </p>
+
+        <h3>29–30 Nov: Reco, and a free first save</h3>
+        <p>
+          A sloth called Reco now runs the show. It hangs from a branch at the top of the screen, and the branch grows with every step,
+          so the progress bar is a character. Reco reacts to your answers with little handwritten notes, and you can give it your own name.
+        </p>
+        <figure>
+          <div class="post-shots" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:34rem">
+            <img width="300" height="608" src="../assets/recl-onboarding/reco-door-brain.gif" alt="Animation: Reco sits by a bookshelf under the line 'Now, let's peek inside your brain', then the screen zooms into a question with Reco hanging from a branch" loading="lazy" decoding="async">
+            <img width="300" height="608" src="../assets/recl-onboarding/reco-door-clock.gif" alt="Animation: Reco by a window with an alarm clock, the screen zooms into the clock, then the question 'When should Pixel nudge you' types out under Reco on the branch" loading="lazy" decoding="async">
+          </div>
+          <figcaption>Two of the new chapter moments, recorded on a test phone. The tester renamed the sloth Pixel.</figcaption>
+        </figure>
+        <p>
+          The bigger change is quieter. The video you pick during onboarding now lands in your library as a real save,
+          free, once per account. Nobody starts with an empty library any more.
+        </p>
+        <p>
+          This went to 100% of Android users on 1 Dec. iPhone got the same flow in version 1.5.0 on 7 Dec.
+        </p>
+
+        <h2>The numbers</h2>
+        <p>Real users only, with test and reviewer accounts removed. Two windows of about two weeks each:</p>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th>All platforms</th><th class="num">28 Oct – 10 Nov</th><th class="num">11 – 22 Nov</th></tr></thead>
+            <tbody>
+              <tr><td>Finished onboarding</td><td class="num">39%</td><td class="num">83%</td></tr>
+              <tr><td>Saved something in the first 24 hours</td><td class="num">26%</td><td class="num">69%</td></tr>
+              <tr><td>Sign-ups a day</td><td class="num">2.7</td><td class="num">2.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The clearest result is Android. Onboarding completion went from <strong>9% to 79%</strong> starting 12 Nov, the day after the paywall became skippable.
+          One switch, one day.
+        </p>
+        <p>
+          Sign-ups didn't go up, so this isn't more traffic.
+        </p>
+        <p>
+          These are small groups, tens of people, and it's a before and after, not a controlled test. I don't have numbers for the Reco flow yet.
+          I'll post them when I do.
+        </p>
+
+        <h2>What surprised me</h2>
+        <p>
+          <strong>The flow got longer, not shorter.</strong> The main path is now around 35 screens, up from 29. The length was never the problem. The wall was.
+          People will go through 35 screens if each one is doing something.
+        </p>
+        <p>
+          <strong>The leak moved.</strong> Once people got through onboarding, the next drop was coming back. In the two weeks up to 17 Nov,
+          2 of 20 Android users and 2 of 17 iPhone users came back the following week. That's the next thing I'm fixing.
+        </p>
+        <figure>
+          <img width="1024" height="512" src="../assets/recl-onboarding/reco-recall.jpg" alt="Reco winking and holding up a small pink brain" loading="lazy" decoding="async">
+          <figcaption>Reco on a recall nudge. Getting people to come back is the next job.</figcaption>
+        </figure>
+
+        <h2>What I learned</h2>
+        <h3>1. With small traffic, a hard paywall is just a wall</h3>
+        <p>It made one sale and stranded 21 people. A free path got four out of five people through.</p>
+        <h3>2. Give the first save away</h3>
+        <p>The "aha" has to happen in your own library, with something you picked. A demo you watch doesn't count.</p>
+        <h3>3. Ask again after the win</h3>
+        <p>Someone who said no on day one has a reason to say yes right after their first save. So that's when Recl asks again.</p>
+        <h3>4. Length is fine when every screen has a job</h3>
+        <p>A character that reacts to you makes 35 screens feel shorter than 29 plain ones.</p>
+        <h3>5. Put the switches on the server</h3>
+        <p>The biggest jump came from a switch, not a release. I could test it the same day.</p>
+
+        <div class="post-callout">
+          <p><strong>If your onboarding is leaking:</strong></p>
+          <ul>
+            <li>Look at where people stop, not at how many screens you have.</li>
+            <li>Make the first core action free, and do it for them if you can.</li>
+            <li>Ask for permissions again right after the first win.</li>
+            <li>Track finished onboarding, first save in 24 hours and first return as three separate numbers.</li>
+          </ul>
+        </div>
+
+        <div class="post-links">
+          Try Recl: <a href="https://www.recl.app" target="_blank" rel="noopener">recl.app</a> ·
+          <a href="https://play.google.com/store/apps/details?id=app.recl.mobile" target="_blank" rel="noopener">Google Play</a> ·
+          <a href="https://apps.apple.com/app/id6804185109" target="_blank" rel="noopener">App Store</a><br>
+          More: <a href="onboarding-is-revenue.html">Onboarding is where an app makes its money</a> ·
+          <a href="recl-shipped-4-platforms.html">I shipped Recl on 4 platforms.</a>
+        </div>
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a rel="prev" href="everything-ive-built.html"><span class="folio">← Previous post</span>Everything I’ve built</a>
+        <a href="../blog.html"><span class="folio">Blog →</span>All posts</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

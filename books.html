@@ -1,463 +1,311 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Books that have shaped how Asutosh thinks about building, leverage, and execution.">
-  <meta name="color-scheme" content="dark light">
-  <title>Books — Asutosh Pattanayak</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Books on my shelf — Asutosh Pattanayak</title>
+  <meta name="description" content="What I’ve read, from the Bhagavad Gita to Rework, and the books I want to read next.">
+  <link rel="canonical" href="https://asutoosh.me/books.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Books on my shelf — Asutosh Pattanayak">
+  <meta property="og:description" content="What I’ve read, from the Bhagavad Gita to Rework, and the books I want to read next.">
+  <meta property="og:url" content="https://asutoosh.me/books.html">
+  <meta property="og:image" content="https://asutoosh.me/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Books on my shelf — Asutosh Pattanayak">
+  <meta name="twitter:description" content="What I’ve read, from the Bhagavad Gita to Rework, and the books I want to read next.">
+  <meta name="twitter:image" content="https://asutoosh.me/assets/profilepic.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    .books-wrap {
-      display: grid;
-      gap: 3rem;
-    }
-
-    .books-section {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .books-section-header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .books-section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .books-section-note {
-      color: var(--muted, #9ca3af);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      max-width: 60ch;
-    }
-
-    .book-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 1rem;
-      align-items: stretch;
-    }
-
-    .book-grid-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 12px;
-      overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .book-grid-item:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .book-grid-item img {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      display: block;
-      border-radius: 12px;
-      background: #111;
-    }
-
-    .item-name {
-      display: block;
-      margin-top: 0.8rem;
-      font-size: 0.98rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .item-author {
-      display: block;
-      margin-top: 0.25rem;
-      font-size: 0.82rem;
-      color: var(--muted, #9ca3af);
-      line-height: 1.35;
-    }
-
-    .todo-list {
-      display: grid;
-      gap: 0.7rem;
-      margin-top: 0.25rem;
-    }
-
-    .todo-item {
-      display: grid;
-      grid-template-columns: 22px 1fr;
-      gap: 0.8rem;
-      align-items: start;
-      padding: 0.9rem 1rem;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .todo-check {
-      width: 22px;
-      height: 22px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      font-size: 13px;
-      line-height: 1;
-      flex: 0 0 auto;
-      margin-top: 1px;
-    }
-
-    .todo-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.12rem;
-    }
-
-    .todo-title {
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .todo-author {
-      font-size: 0.84rem;
-      color: var(--muted, #9ca3af);
-      line-height: 1.35;
-    }
-
-    @media (max-width: 640px) {
-      .book-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      }
-    }
-  </style>
 </head>
 <body>
-  <a href="#main" class="sr-only">Skip to main content</a>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <nav class="bottom-dock" aria-label="Main navigation">
-    <a href="index.html" class="dock-item" aria-label="Home" title="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-    </a>
-    <a href="builds.html" class="dock-item" aria-label="Builds" title="Builds">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M10 14h4"/></svg>
-    </a>
-    <a href="blog.html" class="dock-item" aria-label="Blog" title="Blog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-    </a>
-    <a href="pnl.html" class="dock-item" aria-label="PnL" title="Trading PnL">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    </a>
-    <span class="dock-divider"></span>
-    <a href="https://github.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-    </a>
-    <a href="https://x.com/asutoosh" target="_blank" rel="noopener" class="dock-item" aria-label="X" title="X">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </a>
-    <button id="themeToggle" class="dock-item" role="switch" aria-checked="false" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-  </nav>
-
-  <main id="main">
-    <section class="container hero" data-reveal>
-      <div class="eyebrow">Personal</div>
-      <h1>Books</h1>
-      <p class="lead">A collection of books that have influenced how I think about building, leverage, and life.</p>
-    </section>
-
-    <section class="container" data-reveal>
-      <div class="books-wrap">
-
-        <div class="books-section">
-          <div class="books-section-header">
-            <div class="books-section-title">Already Read</div>
-            <div class="books-section-note">These are the books I have already read.</div>
-          </div>
-
-          <div class="book-grid">
-            <div class="book-grid-item">
-              <img
-                src="https://www.eourmart.com/cdn/shop/products/gita.webp"
-                alt="Bhagavad Gita cover"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=Bhagavad+Gita';"
-              >
-              <span class="item-name">Bhagavad Gita</span>
-              <span class="item-author">Ancient text</span>
-            </div>
-
-            <div class="book-grid-item">
-              <img
-                src="https://m.media-amazon.com/images/I/91Ccq18dSuL._SL800_.jpg"
-                alt="The Alchemist cover"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=The+Alchemist';"
-              >
-              <span class="item-name">The Alchemist</span>
-              <span class="item-author">Paulo Coelho</span>
-            </div>
-
-            <div class="book-grid-item">
-              <img
-                src="https://m.media-amazon.com/images/I/41jq-ouUBkL._SL500_.jpg"
-                alt="Rework cover"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=Rework';"
-              >
-              <span class="item-name">Rework</span>
-              <span class="item-author">Jason Fried &amp; DHH</span>
-            </div>
-
-            <div class="book-grid-item">
-              <img
-                src="https://miro.medium.com/1*OtxsMJ5huAFwANLR6lONyw.jpeg"
-                alt="How to Win Friends and Influence People cover"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=How+to+Win+Friends';"
-              >
-              <span class="item-name">How to Win Friends &amp; Influence People</span>
-              <span class="item-author">Dale Carnegie</span>
-            </div>
-
-            <div class="book-grid-item">
-              <img
-                src="https://miro.medium.com/0*tjjVWoTGZzfhOLTO.jpg"
-                alt="The 48 Laws of Power cover"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=48+Laws+of+Power';"
-              >
-              <span class="item-name">The 48 Laws of Power</span>
-              <span class="item-author">Robert Greene</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="books-section">
-          <div class="books-section-header">
-            <div class="books-section-title">Will Read Next</div>
-            <div class="books-section-note">A simple checklist of the rest of the books.</div>
-          </div>
-
-          <div class="todo-list">
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Not Nice</span>
-                <span class="todo-author">Dr. Aziz Gazipura</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Never Split the Difference</span>
-                <span class="todo-author">Chris Voss</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Man's Search for Meaning</span>
-                <span class="todo-author">Viktor Frankl</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Influence</span>
-                <span class="todo-author">Robert Cialdini</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">The Subtle Art of Not Giving a F*ck</span>
-                <span class="todo-author">Mark Manson</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Rich Dad Poor Dad</span>
-                <span class="todo-author">Robert Kiyosaki</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Atomic Habits</span>
-                <span class="todo-author">James Clear</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">The Laws of Human Nature</span>
-                <span class="todo-author">Robert Greene</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Outliers</span>
-                <span class="todo-author">Malcolm Gladwell</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">12 Rules for Life</span>
-                <span class="todo-author">Jordan B. Peterson</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">The Richest Man in Babylon</span>
-                <span class="todo-author">George S. Clason</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">As a Man Thinketh</span>
-                <span class="todo-author">James Allen</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Mindset</span>
-                <span class="todo-author">Carol Dweck</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Think and Grow Rich</span>
-                <span class="todo-author">Napoleon Hill</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Year of Yes</span>
-                <span class="todo-author">Shonda Rhimes</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Can't Hurt Me</span>
-                <span class="todo-author">David Goggins</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Nonviolent Communication</span>
-                <span class="todo-author">Marshall Rosenberg</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Zen and the Art of Motorcycle Maintenance</span>
-                <span class="todo-author">Robert M. Pirsig</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Zero to One</span>
-                <span class="todo-author">Peter Thiel</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">The Hard Thing About Hard Things</span>
-                <span class="todo-author">Ben Horowitz</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">The Big Picture</span>
-                <span class="todo-author">Sean Carroll</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Enrichment Begins Within</span>
-                <span class="todo-author">Bob Proctor</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">From Here to Financial Happiness</span>
-                <span class="todo-author">Jonathan Clements</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">Why They Didn't Teach Me This in School</span>
-                <span class="todo-author">Cary Siegel</span>
-              </div>
-            </div>
-
-            <div class="todo-item">
-              <span class="todo-check">✓</span>
-              <div class="todo-text">
-                <span class="todo-title">My Philosophy for Successful Living</span>
-                <span class="todo-author">Jim Rohn</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="work.html">Work</a>
+          <a href="blog.html">Blog</a>
+          <a href="about.html">About</a>
+          <a href="pnl.html">PnL</a>
+          <a href="life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
       </div>
-    </section>
-  </main>
-
+    </header>
+    <main id="main" class="edition">
+      <div class="opener">
+        <h1>Books<span class="stop">.</span></h1>
+        <p class="standfirst">Books that shaped how I think about building, leverage and life, and what I want to pick up next.</p>
+      </div>
+      <section class="chapter">
+        <h2>Already read</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Bhagavad Gita</span>
+              <img src="https://covers.openlibrary.org/b/id/11157767-M.jpg" alt="Bhagavad Gita" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Bhagavad Gita</strong>
+            <span>Ancient text</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Alchemist</span>
+              <img src="https://covers.openlibrary.org/b/id/11556106-M.jpg" alt="The Alchemist" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Alchemist</strong>
+            <span>Paulo Coelho</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Rework</span>
+              <img src="https://covers.openlibrary.org/b/id/6679955-M.jpg" alt="Rework" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Rework</strong>
+            <span>Jason Fried &amp; DHH</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">How to Win Friends &amp; Influence People</span>
+              <img src="https://covers.openlibrary.org/b/isbn/9780671723651-M.jpg" alt="How to Win Friends &amp; Influence People" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>How to Win Friends &amp; Influence People</strong>
+            <span>Dale Carnegie</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The 48 Laws of Power</span>
+              <img src="https://covers.openlibrary.org/b/id/6424160-M.jpg" alt="The 48 Laws of Power" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The 48 Laws of Power</strong>
+            <span>Robert Greene</span>
+          </li>
+        </ul>
+      </section>
+      <section class="chapter">
+        <h2>On my list</h2>
+        <ul class="shelf">
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Not Nice</span>
+              <img src="https://covers.openlibrary.org/b/id/12364378-M.jpg" alt="Not Nice" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Not Nice</strong>
+            <span>Dr. Aziz Gazipura</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Never Split the Difference</span>
+              <img src="https://covers.openlibrary.org/b/id/8365942-M.jpg" alt="Never Split the Difference" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Never Split the Difference</strong>
+            <span>Chris Voss</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Man's Search for Meaning</span>
+              <img src="https://covers.openlibrary.org/b/id/465226-M.jpg" alt="Man's Search for Meaning" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Man's Search for Meaning</strong>
+            <span>Viktor Frankl</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Influence</span>
+              <img src="https://covers.openlibrary.org/b/id/431011-M.jpg" alt="Influence" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Influence</strong>
+            <span>Robert Cialdini</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Subtle Art of Not Giving a F*ck</span>
+              <img src="https://covers.openlibrary.org/b/id/8231990-M.jpg" alt="The Subtle Art of Not Giving a F*ck" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Subtle Art of Not Giving a F*ck</strong>
+            <span>Mark Manson</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Rich Dad Poor Dad</span>
+              <img src="https://covers.openlibrary.org/b/id/8315603-M.jpg" alt="Rich Dad Poor Dad" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Rich Dad Poor Dad</strong>
+            <span>Robert Kiyosaki</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Atomic Habits</span>
+              <img src="https://covers.openlibrary.org/b/id/12539702-M.jpg" alt="Atomic Habits" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Atomic Habits</strong>
+            <span>James Clear</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Laws of Human Nature</span>
+              <img src="https://covers.openlibrary.org/b/id/10170095-M.jpg" alt="The Laws of Human Nature" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Laws of Human Nature</strong>
+            <span>Robert Greene</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Outliers</span>
+              <img src="https://covers.openlibrary.org/b/id/10021591-M.jpg" alt="Outliers" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Outliers</strong>
+            <span>Malcolm Gladwell</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">12 Rules for Life</span>
+              <img src="https://covers.openlibrary.org/b/id/8131760-M.jpg" alt="12 Rules for Life" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>12 Rules for Life</strong>
+            <span>Jordan B. Peterson</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Richest Man in Babylon</span>
+              <img src="https://covers.openlibrary.org/b/id/10491331-M.jpg" alt="The Richest Man in Babylon" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Richest Man in Babylon</strong>
+            <span>George S. Clason</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">As a Man Thinketh</span>
+              <img src="https://covers.openlibrary.org/b/id/6268048-M.jpg" alt="As a Man Thinketh" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>As a Man Thinketh</strong>
+            <span>James Allen</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Mindset</span>
+              <img src="https://covers.openlibrary.org/b/id/746414-M.jpg" alt="Mindset" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Mindset</strong>
+            <span>Carol Dweck</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Think and Grow Rich</span>
+              <img src="https://covers.openlibrary.org/b/id/14542536-M.jpg" alt="Think and Grow Rich" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Think and Grow Rich</strong>
+            <span>Napoleon Hill</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Year of Yes</span>
+              <img src="https://covers.openlibrary.org/b/id/10691214-M.jpg" alt="Year of Yes" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Year of Yes</strong>
+            <span>Shonda Rhimes</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Can't Hurt Me</span>
+              <img src="https://covers.openlibrary.org/b/id/8305903-M.jpg" alt="Can't Hurt Me" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Can't Hurt Me</strong>
+            <span>David Goggins</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Nonviolent Communication</span>
+              <img src="https://covers.openlibrary.org/b/id/940686-M.jpg" alt="Nonviolent Communication" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Nonviolent Communication</strong>
+            <span>Marshall Rosenberg</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Zen and the Art of Motorcycle Maintenance</span>
+              <img src="https://covers.openlibrary.org/b/id/10673266-M.jpg" alt="Zen and the Art of Motorcycle Maintenance" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Zen and the Art of Motorcycle Maintenance</strong>
+            <span>Robert M. Pirsig</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Zero to One</span>
+              <img src="https://covers.openlibrary.org/b/id/9002334-M.jpg" alt="Zero to One" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Zero to One</strong>
+            <span>Peter Thiel</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Hard Thing About Hard Things</span>
+              <img src="https://covers.openlibrary.org/b/id/7279515-M.jpg" alt="The Hard Thing About Hard Things" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Hard Thing About Hard Things</strong>
+            <span>Ben Horowitz</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">The Big Picture</span>
+              <img src="https://covers.openlibrary.org/b/id/7885928-M.jpg" alt="The Big Picture" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>The Big Picture</strong>
+            <span>Sean Carroll</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Enrichment Begins Within</span>
+            </div>
+            <strong>Enrichment Begins Within</strong>
+            <span>Bob Proctor</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">From Here to Financial Happiness</span>
+              <img src="https://covers.openlibrary.org/b/id/14760818-M.jpg" alt="From Here to Financial Happiness" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>From Here to Financial Happiness</strong>
+            <span>Jonathan Clements</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">Why They Didn't Teach Me This in School</span>
+              <img src="https://covers.openlibrary.org/b/id/15266282-M.jpg" alt="Why They Didn't Teach Me This in School" width="200" height="300" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
+            <strong>Why They Didn't Teach Me This in School</strong>
+            <span>Cary Siegel</span>
+          </li>
+          <li>
+            <div class="cover">
+              <span aria-hidden="true">My Philosophy for Successful Living</span>
+            </div>
+            <strong>My Philosophy for Successful Living</strong>
+            <span>Jim Rohn</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

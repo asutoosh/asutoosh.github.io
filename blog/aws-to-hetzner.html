@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Moving Recl off AWS in one night — Asutosh Pattanayak</title>
+  <meta name="description" content="AWS stopped Recl's server when the free credit ran out. What it really cost, the cheap server I couldn't get, and the 20-minute move to Hetzner.">
+  <link rel="canonical" href="https://asutoosh.github.io/blog/aws-to-hetzner.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Moving Recl off AWS in one night">
+  <meta property="og:description" content="AWS stopped Recl's server when the free credit ran out. What it really cost, the cheap server I couldn't get, and the 20-minute move to Hetzner.">
+  <meta property="og:url" content="https://asutoosh.github.io/blog/aws-to-hetzner.html">
+  <meta property="og:image" content="https://asutoosh.github.io/assets/profilepic.png">
+  <meta property="og:image:alt" content="Asutosh Pattanayak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="Moving Recl off AWS in one night">
+  <meta name="twitter:description" content="AWS stopped Recl's server when the free credit ran out. What it really cost, the cheap server I couldn't get, and the 20-minute move to Hetzner.">
+  <meta name="twitter:image" content="https://asutoosh.github.io/assets/profilepic.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>Moving Recl off AWS in one night</h1>
+          <p class="post-meta"><time datetime="2026-12-14">14 Dec 2026</time> · 6 min read · Infrastructure, costs, Recl</p>
+        </header>
+
+        <p class="post-intro">
+          On 30 Nov Recl went down because a $100 AWS credit ran out. On the night of 13 Dec I moved everything to a server at Hetzner in Helsinki.
+          About 20 minutes of downtime, and every row in the database made it across. The cheap part of the plan hasn't happened yet.
+        </p>
+
+        <h2>30 Nov: the server stopped</h2>
+        <p>
+          Recl ran on one AWS server, paid for by the $100 free credit that came with the account. On 30 Nov the credit ran out,
+          and AWS stopped the server, without a clear warning.
+        </p>
+        <p>
+          The website and the app both showed Cloudflare's 522 error, which means the server behind Cloudflare isn't answering.
+          They stayed down until I noticed and added a payment method.
+        </p>
+
+        <h2>What AWS was really costing</h2>
+        <p>
+          My first idea was more credits. I applied for AWS Activate twice. Both were rejected, on 1 Dec and again on 5 Dec, by an automated check:
+          the email domain on the application didn't match the account's root email.
+        </p>
+        <p>So I looked at the November bill instead:</p>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th>AWS, November</th><th class="num">Cost</th></tr></thead>
+            <tbody>
+              <tr><td>Compute (one EC2 server)</td><td class="num">~$16</td></tr>
+              <tr><td>80 GB disk</td><td class="num">~$7.3</td></tr>
+              <tr><td>Public IPv4 address</td><td class="num">~$3.6</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>~$26.9</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Then I checked what that money ran. The whole app used about 860 MB of RAM and 12 GB of disk.
+          That one EC2 server was the only AWS service I used. I was paying for an 80 GB disk to hold 12 GB.
+        </p>
+
+        <h2>The goal: a server under $5</h2>
+        <p>On 5 Dec I wrote the goal down: a VPS for under $5 a month. What I looked at:</p>
+        <ul>
+          <li><strong>OVHcloud:</strong> about ₹420 a month.</li>
+          <li><strong>Oracle Always Free:</strong> free on paper. My signup failed at the card step. The bigger free servers are also ARM, which would mean paying for ARM builds in CI.</li>
+          <li><strong>Cloudflare only, no server:</strong> rejected. Recl needs Postgres, Redis, a background worker and some long-running AI routes. Moving all of that would be weeks of rewriting to save a few dollars a month.</li>
+        </ul>
+        <p>That left Hetzner.</p>
+
+        <h2>What I actually got on 13 Dec</h2>
+        <p>
+          Hetzner's cheap plans, the CX23 at €5.99 and the CX33 at €8.99, were sold out in every EU location.
+          The new account also needed ID and card verification before I could buy anything. I redeemed a $20 new-customer credit.
+        </p>
+        <p>
+          What I could buy was a CPX22 in Helsinki: 2 vCPU, 4 GB RAM and 80 GB of disk, for about $20 a month.
+        </p>
+        <p>
+          So the "under $5" goal didn't happen. I'm paying about $20 a month now. That's less than AWS, but it's four times the number I wanted.
+          When the CX33 is back in stock I'll move down to it, for about $10.
+        </p>
+
+        <h2>Rehearse everything that doesn't need downtime</h2>
+        <p>
+          I scripted the move and ran every step I could before touching the live app: set up the new server, copy the config over,
+          start everything, test it.
+        </p>
+        <p>The config copy failed twice.</p>
+        <ul>
+          <li>The first time, a script used a variable that was never set.</li>
+          <li>The second time, the first command of a script running on the new server read the rest of the script as its own input. Nothing after that first line ran.</li>
+        </ul>
+        <p>
+          The third run worked. Both bugs showed up in rehearsal, while the live app was still running.
+          If I hadn't rehearsed, I'd have hit them at 1 a.m. with the site offline.
+        </p>
+
+        <h2>The night of 13 Dec</h2>
+        <p>The cutover ran from about 00:20 to 01:15 IST. The site was actually down for about 20 minutes of that.</p>
+        <ol class="steps">
+                    <li><span class="step-when">Dump</span>A 287 MB dump of the database.</li>
+          <li><span class="step-when">Restore</span>105 seconds on the new server, 0 errors.</li>
+          <li><span class="step-when">Compare</span>All 116 tables checked: 89,541 rows before and 89,541 after, identical.</li>
+          <li><span class="step-when">Start</span>10 containers up and healthy.</li>
+          <li><span class="step-when">Switch</span>DNS pointed at the new server.</li>
+          <li><span class="step-when">Deploy</span>The first deploy on the new server, all green.</li>
+        </ol>
+
+        <h2>Before and after</h2>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th></th><th class="num">AWS</th><th class="num">Hetzner</th></tr></thead>
+            <tbody>
+              <tr><td>Server</td><td class="num">One EC2 server</td><td class="num">CPX22, Helsinki</td></tr>
+              <tr><td>Cost a month</td><td class="num">~$26.9 (Nov)</td><td class="num">~$20</td></tr>
+              <tr><td>Disk</td><td class="num">80 GB, 12 GB used</td><td class="num">80 GB</td></tr>
+              <tr><td>Memory in use</td><td class="num">~860 MB (app)</td><td class="num">1.3 of 3.8 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>The day after</h2>
+        <p>
+          On 14 Dec I did a full test restore of the nightly backup. It passed. A backup you've never restored is only a hope.
+        </p>
+        <p>
+          Old backups now expire on their own, which took the backup pile from about 41 GB down to about 9 GB.
+        </p>
+
+        <h2>What I learned</h2>
+        <h3>1. Free credits are not a hosting plan</h3>
+        <p>They run out, and when they do, the server stops. Know the date they end, and have a card on the account before then.</p>
+        <h3>2. "Under $5" depends on stock</h3>
+        <p>A price on a pricing page only counts if you can buy it today. Mine was sold out everywhere in the EU.</p>
+        <h3>3. Measure what you use first</h3>
+        <p>860 MB of RAM and 12 GB of disk. I was paying for a lot more than that.</p>
+        <h3>4. Script the move and rehearse it</h3>
+        <p>Run every step that doesn't need downtime before the real night. Both of my bugs showed up there.</p>
+        <h3>5. Compare row counts</h3>
+        <p>"It looks fine" isn't a check. 116 tables with the same 89,541 rows before and after is a check.</p>
+
+        <h2>What's next</h2>
+        <ul>
+          <li>The old AWS server stays stopped, not deleted, for a week as a fallback.</li>
+          <li>Around 21 Dec I delete it.</li>
+          <li>When the CX33 is back in stock, I move down to it and the bill drops to about $10.</li>
+        </ul>
+
+        <div class="post-callout">
+          <p><strong>If you're moving a small app to a new server:</strong></p>
+          <ul>
+            <li>Check the RAM, disk and services you actually use before you pick a plan.</li>
+            <li>Rehearse every step that doesn't need downtime.</li>
+            <li>Count the rows in every table before and after.</li>
+            <li>Restore a real backup once, on purpose.</li>
+            <li>Keep the old server stopped for a week before you delete it.</li>
+          </ul>
+        </div>
+
+        <div class="post-links">
+          Try Recl: <a href="https://www.recl.app" target="_blank" rel="noopener">recl.app</a> ·
+          <a href="https://play.google.com/store/apps/details?id=app.recl.mobile&amp;listing=reels" target="_blank" rel="noopener">Google Play</a> ·
+          <a href="https://apps.apple.com/app/id6804185109?ppid=78b0c74e-3a99-458c-87a2-4fae0688f1e6" target="_blank" rel="noopener">App Store</a><br>
+          More: <a href="recl-bookmarks-first-customer.html">20 days from idea to the first paying customer</a> ·
+          <a href="recl-shipped-4-platforms.html">I shipped Recl on 4 platforms.</a>
+        </div>
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a rel="prev" href="recl-bookmarks-first-customer.html"><span class="folio">← Previous post</span>20 days from idea to the first paying customer</a>
+        <a href="../blog.html"><span class="folio">Blog →</span>All posts</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

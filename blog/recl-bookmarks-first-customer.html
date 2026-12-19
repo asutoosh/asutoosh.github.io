@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>20 days from idea to the first paying customer — Asutosh Pattanayak</title>
+  <meta name="description" content="Recl Bookmarks went from idea to its first paying customer in 20 days. The X ads that bought junk clicks, the launch price nobody took, and what I changed the morning someone paid.">
+  <link rel="canonical" href="https://asutoosh.github.io/blog/recl-bookmarks-first-customer.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="20 days from idea to the first paying customer">
+  <meta property="og:description" content="Recl Bookmarks went from idea to its first paying customer in 20 days. The X ads that bought junk clicks, the launch price nobody took, and what I changed the morning someone paid.">
+  <meta property="og:url" content="https://asutoosh.github.io/blog/recl-bookmarks-first-customer.html">
+  <meta property="og:image" content="https://asutoosh.github.io/assets/blog/recl-bookmarks-first-customer/library-report.jpg">
+  <meta property="og:image:alt" content="The report page of my own Recl Bookmarks library: 4,001 X bookmarks sorted into topic folders">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@asutoosh">
+  <meta name="twitter:title" content="20 days from idea to the first paying customer">
+  <meta name="twitter:description" content="Recl Bookmarks went from idea to its first paying customer in 20 days. The X ads that bought junk clicks, the launch price nobody took, and what I changed the morning someone paid.">
+  <meta name="twitter:image" content="https://asutoosh.github.io/assets/blog/recl-bookmarks-first-customer/library-report.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.remove('light')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Geist+Mono:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="frame">
+    <header class="site-header rule">
+      <div class="site-header-inner">
+        <a href="../index.html" class="brand" aria-label="Asutosh Pattanayak, home">
+          <img src="../assets/profilepic.png" alt="" width="36" height="36">
+          <span>@asutoosh</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="../work.html">Work</a>
+          <a href="../blog.html" aria-current="page">Blog</a>
+          <a href="../about.html">About</a>
+          <a href="../pnl.html">PnL</a>
+          <a href="../life.html">Log</a>
+        </nav>
+        <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Light mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2a8 8 0 0 0 0 16Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="reading">
+      <article class="post">
+        <header class="post-head">
+          <a class="post-back" href="../blog.html">← Back to Blog</a>
+          <h1>20 days from idea to the first paying customer</h1>
+          <p class="post-meta"><time datetime="2026-12-14">14 Dec 2026</time> · 7 min read · Recl Bookmarks, X ads, pricing</p>
+        </header>
+
+        <p class="post-intro">
+          I started Recl Bookmarks on 24 Nov. On 14 Dec at 07:14 IST, a customer in Canada paid $1 for their first month.
+          In between: about $8.60 of X ads that bought mostly junk clicks, a launch price nobody took, and one morning where I took half the landing page away.
+        </p>
+
+        <h2>What it is</h2>
+        <p>
+          <a href="https://bookmarks.recl.app" target="_blank" rel="noopener">Recl Bookmarks</a> is a Chrome extension that files what you save, plus a web app to read it all.
+          When you bookmark a post on X, it lands in a folder within seconds. The folders are made by AI from what you actually save.
+          From version 0.2.0, Instagram saves get the same treatment.
+        </p>
+        <ul>
+          <li>It brings in your whole bookmark history, including everything older than the newest ~800 that X shows you.</li>
+          <li>Search works by meaning, so you don't need the exact words from the post.</li>
+          <li>Folders can be mirrored back to X (that part needs X Premium).</li>
+          <li>Bookmarks you make on your phone sync in, and you can export everything.</li>
+          <li>The Agent plan adds "Ask your saves", a chat over everything you've saved, and an MCP server so your AI tools can read your library.</li>
+        </ul>
+        <p>One rule from day one: no free tier.</p>
+
+        <figure style="max-width:34rem">
+          <img width="1600" height="1600" src="../assets/blog/recl-bookmarks-first-customer/library-report.jpg" alt="The Recl Bookmarks report page: 4,001 X bookmarks saved in total, 86% filed into folders, a chart of saves by month, and a sidebar of folders such as Business &amp; money (497), Coding &amp; vibe coding (301) and AI video tools (234)" loading="lazy" decoding="async">
+          <figcaption>My own library. 4,001 X bookmarks in AI-made folders. Instagram says 0 because I hadn't saved anything there yet.</figcaption>
+        </figure>
+
+        <h2>Shipping it</h2>
+        <ol class="steps">
+          <li><span class="step-when">24 Nov</span>Started building.</li>
+          <li><span class="step-when">25 Nov</span>Submitted the extension to the Chrome Web Store.</li>
+          <li><span class="step-when">6 Dec</span>Version 0.1.0 was live by then. The same day I submitted 0.2.0, with Instagram and a side panel.</li>
+          <li><span class="step-when">12 Dec</span>First X ads.</li>
+          <li><span class="step-when">13 Dec</span>Tried a $5 launch price. Two checkouts opened, both left.</li>
+          <li><span class="step-when">14 Dec</span>Stripped the landing page and rebuilt the plans page. First paying customer at 07:14 IST.</li>
+        </ol>
+
+        <h2>The ads</h2>
+        <p>
+          From 12 Dec I ran ads on X from the brand account. I copied the format from a post I liked: one line, "thank me later",
+          the X logo and a bare link. No picture, no price.
+        </p>
+        <blockquote class="post-callout">
+          <p>𝕏 bookmarkers, thank me later<br>bookmarks.recl.app/get</p>
+        </blockquote>
+        <p>
+          I targeted tier-1 countries and left out the US. On 13 Dec X put the new ads account under review for about 3 hours, then approved it.
+        </p>
+        <p>By the morning of 14 Dec:</p>
+        <div class="table-wrap">
+          <table class="post-stats">
+            <thead><tr><th>X ads, 12–14 Dec</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Spent</td><td class="num">~$8.60</td></tr>
+              <tr><td>Impressions</td><td class="num">~86,000</td></tr>
+              <tr><td>Link clicks</td><td class="num">~2,070 (~$0.004 each)</td></tr>
+              <tr><td>Site visits</td><td class="num">~1,320</td></tr>
+              <tr><td>Sign-ups</td><td class="num">5</td></tr>
+              <tr><td>Checkouts from ads</td><td class="num">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>The cheap clicks were junk</h2>
+        <p>
+          Less than half a cent a click looked great until I opened analytics. 1,059 people on the landing page, staying 6 seconds on average.
+          A lot of the traffic came from Singapore, and a lot from China. 0 checkouts came from the ads.
+        </p>
+        <p>
+          Clicks that cheap come from the bottom of the auction. On 14 Dec I dropped Singapore, Qatar and Kuwait from the targeting.
+          From now on I judge the ads by sign-ups and payments, not by the price of a click.
+        </p>
+
+        <h2>The launch price nobody took</h2>
+        <p>The prices: Pro is $10 a month or $50 a year. Agent is $19 a month or $99 a year.</p>
+        <p>
+          On 13 Dec I tried a launch offer: "$5/mo for the first 100", with a popup and a price bar across the top of the page.
+          Two people opened checkout that day. Both left without paying.
+        </p>
+
+        <h2>What I changed on the morning of 14 Dec</h2>
+        <p>All at once:</p>
+        <ul>
+          <li>I removed every price, popup and offer bar from the landing page.</li>
+          <li>I removed a 5-question welcome quiz. Signing in now goes straight to your library.</li>
+          <li>I turned the billing page into a plain plans page. Pro is the one main offer, with "$1 today, then $10 a month from Jan 14" right next to the button, an FAQ under it and real trust badges.</li>
+        </ul>
+        <p>I changed all of that at the same time, so I can't tell you which change mattered.</p>
+
+        <h2>The first customer</h2>
+        <p>
+          At 07:14 IST on 14 Dec, the first payment came in: $1 for the first month, from a customer in Canada.
+          Within minutes they had imported their bookmarks.
+        </p>
+        <div class="post-numbers">
+          <div><strong>~1,325</strong><span>bookmarks imported</span></div>
+          <div><strong>~95%</strong><span>filed automatically</span></div>
+          <div><strong>15</strong><span>folders</span></div>
+          <div><strong>~$0.02</strong><span>AI cost of the whole import</span></div>
+        </div>
+        <p>
+          Two cents of AI to sort 1,325 bookmarks. Hosting so far this month is about $2.45, against a $5 monthly cap I set.
+        </p>
+
+        <h2>What broke: running out of X credits</h2>
+        <p>
+          The X API is pay-per-use. When the credits run out, X refuses to answer, and three things break: sign-in with X, imports and phone sync.
+        </p>
+        <p>
+          The fix: catch that error, pause everything that reads from X for 3 hours, send me an alert, and point people to Google or Apple sign-in in the meantime.
+          Since 13 Dec, imports go through the extension instead, so running out of X credits doesn't block them.
+        </p>
+
+        <h2>What I learned</h2>
+        <h3>1. One customer is not traction</h3>
+        <p>It's one person on a $1 first month. The real test is 14 Jan, when the $10 starts.</p>
+        <h3>2. Cheap clicks are cheap for a reason</h3>
+        <p>2,070 clicks, 6 seconds each, 0 checkouts from the ads. Cost per click told me nothing about buyers.</p>
+        <h3>3. The launch offer didn't help</h3>
+        <p>
+          "$5 for the first 100", with a popup and a price bar, got two checkouts and no sale. The first sale came on the morning I took all of that away.
+          One sale proves nothing on its own, so I'm watching the next ones.
+        </p>
+        <h3>4. Plan for the day a paid API runs dry</h3>
+        <p>If an API charges per call, it will stop answering one day. Decide in advance what your app does when it does.</p>
+
+        <h2>What's next</h2>
+        <ul>
+          <li>Watch whether the first customer stays after the $1 month.</li>
+          <li>Keep the ads out of junk countries, and judge them by sign-ups and payments.</li>
+          <li>Post the numbers again when there are more than one of them.</li>
+        </ul>
+
+        <div class="post-links">
+          Try it: <a href="https://bookmarks.recl.app" target="_blank" rel="noopener">bookmarks.recl.app</a><br>
+          More: <a href="aws-to-hetzner.html">Moving Recl off AWS in one night</a> ·
+          <a href="tiktok-what-happened.html">TikTok, two weeks in</a>
+        </div>
+      </article>
+      <nav class="post-nav" aria-label="More posts">
+        <a rel="prev" href="muse-and-claude-100-hooks.html"><span class="folio">← Previous post</span>Two AI agents, one notebook: making 100 hook clips</a>
+        <a rel="next" href="aws-to-hetzner.html"><span class="folio">Next post →</span>Moving Recl off AWS in one night</a>
+      </nav>
+    </main>
+    <div class="divider" aria-hidden="true"></div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -271,10 +271,123 @@ if (location.pathname.endsWith('/work.html') && /^#w-(ugc|hook|story|x|remake|ca
   });
 })();
 
-// Who I am: roll through the roles, and bring the lines in as they scroll into view.
+// Who I am is a die. The six lines are its six sides: one shows at a time,
+// and each roll tumbles through a few of them before landing on the next one in order.
 (() => {
-  const roll = document.querySelector('.iam .roll');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lines = document.querySelector('.iam-lines');
+  if (lines) {
+    const faces = [...lines.children];
+    const dice = document.createElement('div');
+    dice.className = 'dice';
+    lines.replaceWith(dice);
+
+    // Pips on a 48 unit die. Sides 1 to 6 list the pips they show.
+    const PIPS = { tl: [14, 14], tr: [34, 14], ml: [14, 24], mr: [34, 24], bl: [14, 34], br: [34, 34], c: [24, 24] };
+    const SIDES = ['c', 'tr bl', 'tr c bl', 'tl tr bl br', 'tl tr c bl br', 'tl tr ml mr bl br'];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dice-roll';
+    button.setAttribute('aria-label', 'Roll the die for the next line');
+    button.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect class="die-body" x="3" y="3" width="42" height="42" rx="10"/>'
+      + Object.entries(PIPS).map(([k, [x, y]]) => `<circle class="die-pip" data-pip="${k}" cx="${x}" cy="${y}" r="3.8"/>`).join('')
+      + '</svg><span>Roll</span>';
+    dice.append(lines, button);
+    const pips = [...button.querySelectorAll('.die-pip')];
+    const side = (n) => {
+      const on = SIDES[n - 1].split(' ');
+      pips.forEach((p) => { p.style.opacity = on.includes(p.dataset.pip) ? 1 : 0; });
+    };
+
+    const meta = document.createElement('div');
+    meta.className = 'dice-meta';
+    const seen = document.createElement('span');
+    seen.className = 'dice-seen';
+    seen.setAttribute('aria-hidden', 'true');
+    const dots = faces.map(() => seen.appendChild(document.createElement('i')));
+    const WORDS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+    const count = WORDS[faces.length];
+    const hint = document.createElement('span');
+    hint.className = 'dice-hint';
+    hint.textContent = count ? `${count} sides, ${count.toLowerCase()} lines. Roll it.` : 'Roll it.';
+    const say = document.createElement('p');
+    say.className = 'sr-only';
+    say.setAttribute('aria-live', 'polite');
+    meta.append(seen, hint, say);
+    dice.after(meta);
+
+    // The first line is the animated roles roll, hidden from screen readers; read the summary instead.
+    const summary = document.querySelector('.iam .sr-only');
+    const words = (i) => (faces[i].getAttribute('aria-hidden') === 'true' && summary ? summary.textContent : faces[i].textContent).trim();
+    const FLICK = [{ transform: 'translateY(-.45em)', opacity: 0, filter: 'blur(4px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }];
+    const LAND = [{ transform: 'translateY(-.55em)', opacity: 0 }, { transform: 'translateY(.06em)', opacity: 1, offset: .65 }, { transform: 'none', opacity: 1 }];
+    const show = (i, frames, duration) => {
+      faces.forEach((f, k) => f.classList.toggle('is-up', k === i));
+      if (frames && !reduce.matches && faces[i].animate) faces[i].animate(frames, { duration, easing: 'cubic-bezier(.2, .8, .3, 1)' });
+    };
+
+    let at = 0;
+    let busy = false;
+    let done = false;
+    const land = (i, quiet) => {
+      at = i;
+      show(i, quiet ? null : LAND, 420);
+      side((i % 6) + 1);
+      dots[i].classList.add('on');
+      if (!quiet) say.textContent = words(i);
+      busy = false;
+      if (!done && dots.every((d) => d.classList.contains('on'))) {
+        done = true;
+        hint.textContent = "That’s all of me.";
+        hint.classList.remove('gone');
+      }
+    };
+    land(0, true);
+
+    const svg = button.querySelector('svg');
+    svg.addEventListener('animationend', () => { button.classList.remove('is-rolling'); dice.classList.remove('nudge'); });
+    const roll = () => {
+      if (busy) return;
+      const next = (at + 1) % faces.length;
+      hint.classList.add('gone');
+      dice.classList.remove('nudge');
+      if (reduce.matches || faces.length < 3) { land(next); return; }
+      busy = true;
+      button.classList.remove('is-rolling');
+      void button.offsetWidth; // restart the tumble if it is still going
+      button.classList.add('is-rolling');
+      const gaps = [60, 70, 85, 105, 135, 175];
+      let k = 0;
+      let last = at;
+      let lastSide = (at % 6) + 1;
+      const flick = () => {
+        if (k === gaps.length) { land(next); return; }
+        let pick;
+        do { pick = Math.floor(Math.random() * faces.length); } while (pick === last || pick === next);
+        let n;
+        do { n = 1 + Math.floor(Math.random() * 6); } while (n === lastSide);
+        last = pick;
+        lastSide = n;
+        show(pick, FLICK, gaps[k]);
+        side(n);
+        setTimeout(flick, gaps[k++]);
+      };
+      flick();
+    };
+    button.addEventListener('click', roll);
+    lines.addEventListener('click', roll);
+
+    // A small wobble the first time it comes into view, so it reads as something to press.
+    if (!reduce.matches && 'IntersectionObserver' in window) {
+      const once = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { dice.classList.add('nudge'); once.disconnect(); }
+      }, { threshold: .7 });
+      once.observe(dice);
+    }
+  }
+
+  // The first line rolls through the roles on its own.
+  const roll = document.querySelector('.iam .roll');
   if (roll && !reduce.matches) {
     const track = roll.querySelector('.roll-track');
     const words = [...track.children];
@@ -283,28 +396,213 @@ if (location.pathname.endsWith('/work.html') && /^#w-(ugc|hook|story|x|remake|ca
     const fit = () => { roll.style.width = `${track.children[i].getBoundingClientRect().width}px`; };
     fit();
     window.addEventListener('resize', fit);
+    // Jump back to the real first word once the copy is showing.
+    const wrap = () => {
+      if (i !== words.length) return;
+      track.style.transition = 'none';
+      i = 0;
+      track.style.transform = 'translateY(0)';
+      void track.offsetHeight;
+      track.style.transition = '';
+    };
     setInterval(() => {
       if (document.hidden) return;
+      wrap(); // in case the transition never ended, as in a background tab
       i += 1;
       track.style.transform = `translateY(${-1.15 * i}em)`;
       fit();
-      if (i === words.length) {
-        track.addEventListener('transitionend', () => {
-          track.style.transition = 'none';
-          i = 0;
-          track.style.transform = 'translateY(0)';
-          void track.offsetHeight;
-          track.style.transition = '';
-        }, { once: true });
-      }
+      if (i === words.length) track.addEventListener('transitionend', wrap, { once: true });
     }, 2400);
   }
-  const lines = document.querySelector('.iam-lines');
-  if (lines && !reduce.matches && 'IntersectionObserver' in window) {
-    lines.classList.add('reveal');
-    const seen = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { lines.classList.add('in'); seen.disconnect(); }
-    }, { threshold: .2 });
-    seen.observe(lines);
-  }
+})();
+
+// Footer, on every page in the frame except the life log and the old unlinked pages.
+// The big name is drawn as pixels on a canvas. Pixels near the pointer scatter, take
+// the accent colour, and spring back when it leaves.
+(() => {
+  const frame = document.querySelector('.frame');
+  if (!frame || frame.querySelector('.site-foot')) return;
+  if (/\/(life|resume|previewresume|certificate|theme-test)(\.html)?\/?$/.test(location.pathname)) return;
+
+  const foot = document.createElement('footer');
+  foot.className = 'site-foot';
+  foot.innerHTML = `
+    <div class="foot-top">
+      <p class="foot-line">Builder, growth marketer and trader in Delhi.</p>
+      <nav class="foot-links" aria-label="Elsewhere">
+        <a href="mailto:asutooosh@gmail.com">asutooosh@gmail.com</a>
+        <a href="https://github.com/asutoosh">GitHub</a>
+        <a href="https://x.com/asutoosh">X</a>
+        <a href="https://www.linkedin.com/in/asutosh-pattanayak/">LinkedIn</a>
+        <span>© ${new Date().getFullYear()} Asutosh Pattanayak</span>
+      </nav>
+    </div>
+    <span class="foot-mark" role="img" aria-label="asutoosh"><span class="foot-type" aria-hidden="true">asutoosh<b>.</b></span><canvas class="foot-dust" aria-hidden="true"></canvas></span>`;
+  frame.append(foot);
+
+  const mark = foot.querySelector('.foot-mark');
+  const type = foot.querySelector('.foot-type');
+  const canvas = foot.querySelector('.foot-dust');
+  const ctx = canvas.getContext && canvas.getContext('2d');
+  if (!ctx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.remove(); return; }
+
+  const WORD = 'asutoosh';
+  const DOT = '.';
+  const hex = (name) => {
+    const v = getComputedStyle(foot).getPropertyValue(name).trim().replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16));
+  };
+  let base = [230, 228, 220];
+  let spark = [255, 146, 107];
+  let dust = null;
+  let raf = 0;
+  let pointer = null;
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
+  let size = 100;
+
+  const build = () => {
+    const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    base = hex('--foot-mark');
+    spark = hex('--foot-spark');
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    w = box.width;
+    h = box.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+
+    // Draw the name on a hidden canvas where the type sits, the full stop in red to tell it apart.
+    const style = getComputedStyle(type);
+    size = parseFloat(style.fontSize) || 100;
+    const spacing = parseFloat(style.letterSpacing) || 0;
+    const off = document.createElement('canvas');
+    off.width = Math.round(w);
+    off.height = Math.round(h);
+    const o = off.getContext('2d', { willReadFrequently: true });
+    o.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+    const native = 'letterSpacing' in o;
+    if (native) o.letterSpacing = `${spacing}px`;
+    o.textBaseline = 'alphabetic';
+    const t = type.getBoundingClientRect();
+    const m = o.measureText(WORD + DOT);
+    const asc = m.fontBoundingBoxAscent;
+    const desc = m.fontBoundingBoxDescent;
+    const y = asc && desc
+      ? t.top - box.top + (t.height - (asc + desc)) / 2 + asc
+      : t.top - box.top + (t.height + (m.actualBoundingBoxAscent || size * .72)) / 2;
+    let x = t.left - box.left;
+    const draw = (text, colour) => {
+      o.fillStyle = colour;
+      if (native) { o.fillText(text, x, y); x += o.measureText(text).width; return; }
+      for (const ch of text) { o.fillText(ch, x, y); x += o.measureText(ch).width + spacing; }
+    };
+    draw(WORD, '#fff');
+    draw(DOT, '#f00');
+
+    // One square per few pixels of ink.
+    const step = Math.max(1.8, Math.min(4, size / 68));
+    const data = o.getImageData(0, 0, off.width, off.height).data;
+    const hx = [];
+    const hy = [];
+    const sp = [];
+    for (let py = 0; py < off.height; py += step) {
+      for (let px = 0; px < off.width; px += step) {
+        const i = (Math.round(py) * off.width + Math.min(off.width - 1, Math.round(px))) * 4;
+        if (data[i + 3] < 120) continue;
+        hx.push(px);
+        hy.push(py);
+        sp.push(data[i + 1] < 100 ? 1 : 0);
+      }
+    }
+    const n = hx.length;
+    dust = {
+      n, dot: step * .94,
+      hx: Float32Array.from(hx), hy: Float32Array.from(hy),
+      x: Float32Array.from(hx), y: Float32Array.from(hy),
+      vx: new Float32Array(n), vy: new Float32Array(n),
+      spark: Uint8Array.from(sp),
+    };
+    mark.classList.add('is-dust');
+    paint();
+  };
+
+  const paint = () => {
+    if (!dust) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const { n, x, y, hx, hy, dot } = dust;
+    for (let i = 0; i < n; i++) {
+      const far = Math.min(1, Math.hypot(x[i] - hx[i], y[i] - hy[i]) / (size * .35));
+      const mix = dust.spark[i] ? 1 : far;
+      ctx.fillStyle = `rgb(${base[0] + (spark[0] - base[0]) * mix | 0},${base[1] + (spark[1] - base[1]) * mix | 0},${base[2] + (spark[2] - base[2]) * mix | 0})`;
+      const s = dot * (1 - far * .35);
+      ctx.fillRect(x[i] - s / 2, y[i] - s / 2, s, s);
+    }
+  };
+
+  const tick = () => {
+    raf = 0;
+    if (!dust) return;
+    const { n, x, y, vx, vy, hx, hy } = dust;
+    const reach = size * .6;
+    let energy = 0;
+    for (let i = 0; i < n; i++) {
+      if (pointer) {
+        const dx = x[i] - pointer.x;
+        const dy = y[i] - pointer.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d < reach) {
+          const push = (1 - d / reach) * 2.6;
+          vx[i] += dx / d * push + (Math.random() - .5) * .9;
+          vy[i] += dy / d * push + (Math.random() - .5) * .9;
+        }
+      }
+      vx[i] += (hx[i] - x[i]) * .012;
+      vy[i] += (hy[i] - y[i]) * .012;
+      vx[i] *= .9;
+      vy[i] *= .9;
+      x[i] += vx[i];
+      y[i] += vy[i];
+      energy += Math.abs(vx[i]) + Math.abs(vy[i]) + Math.abs(hx[i] - x[i]) + Math.abs(hy[i] - y[i]);
+    }
+    paint();
+    if (pointer || energy > n * .02) raf = requestAnimationFrame(tick);
+    else { x.set(hx); y.set(hy); vx.fill(0); vy.fill(0); paint(); }
+  };
+  const wake = () => { if (dust && !raf) raf = requestAnimationFrame(tick); };
+
+  const move = (e) => {
+    const box = canvas.getBoundingClientRect();
+    const p = { x: e.clientX - box.left, y: e.clientY - box.top };
+    const inside = p.x > -size * .4 && p.x < w + size * .4 && p.y > 0 && p.y < h;
+    const was = pointer;
+    pointer = inside ? p : null;
+    if (inside || was) wake();
+  };
+  const leave = () => { pointer = null; wake(); };
+  foot.addEventListener('pointermove', move);
+  foot.addEventListener('pointerdown', move);
+  foot.addEventListener('pointerleave', leave);
+  foot.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') leave(); });
+  foot.addEventListener('pointercancel', leave);
+
+  // Build once the footer is close and the bold weight has loaded; rebuild when it resizes.
+  let built = false;
+  const start = () => {
+    if (built) return;
+    built = true;
+    const weight = getComputedStyle(type).fontWeight;
+    const family = getComputedStyle(type).fontFamily;
+    const ready = document.fonts && document.fonts.load ? document.fonts.load(`${weight} 100px ${family}`, WORD + DOT).catch(() => {}) : Promise.resolve();
+    ready.then(build);
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (dust) build(); }).observe(mark);
+  };
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { near.disconnect(); start(); }
+    }, { rootMargin: '600px 0px' });
+    near.observe(foot);
+  } else start();
 })();

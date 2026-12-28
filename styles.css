@@ -446,7 +446,6 @@ html:not(.light) .socials .s-linkedin { color: #4c9be8; }
 .plates, .samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
 .edition figcaption { grid-column: 1/-1; font-size: .75rem; }
 .screen img { border: 1px solid var(--line); }
-.samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .samples video { width: 100%; aspect-ratio: 9/16; background: var(--surface-soft); margin-bottom: .5rem; }
 .case .tools { margin-block: 1.4rem 1rem; }
 .tools strong { color: var(--fg); margin-right: .5rem; }
@@ -482,7 +481,6 @@ html:not(.light) .socials .s-linkedin { color: #4c9be8; }
   .case .case-lead { font-size: 1.35rem; }
   .plates { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .samples { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .samples figure:last-child { grid-column: 1/-1; width: calc(50% - .375rem); }
   .edition .link-line { column-gap: 1.125rem; }
 }
 @media (max-width: 32rem) {
